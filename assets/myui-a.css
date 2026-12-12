@@ -2,21 +2,22 @@
 .myui-a {
   --mua-bg:#fff; --mua-fg:#0a0a0a; --mua-card:#fff; --mua-popover:#fff;
   --mua-muted:#f5f5f5; --mua-muted-fg:#606060; --mua-secondary:#eee;
-  --mua-primary:#3ea4ec; --mua-border:#e8e8e8; --mua-ring:#42a6ff;
+  --mua-primary:#3ea4ec; --mua-border:#e8e8e8; --mua-ring:#126aba;
   --mua-panel:rgb(255 255 255 / .95); --mua-panel-line:rgb(232 232 232 / .5);
   --mua-panel-shadow:0 20px 50px -25px rgb(15 23 42 / .18);
   --mua-glow-opacity:.25; --mua-cta-opacity:.2;
+  --mua-grid-size:64px; --mua-grid-opacity:.08;
   --mua-ease:cubic-bezier(.16,1,.3,1);
   --mua-sans:"Public Sans","Inter","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
   --mua-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
-  margin:0; min-height:100svh; background:var(--mua-bg); color:var(--mua-fg);
+  margin:0; overflow-wrap:anywhere; min-height:100svh; background:var(--mua-bg); color:var(--mua-fg);
   font:400 14px/1.5 var(--mua-sans); -webkit-font-smoothing:antialiased;
   color-scheme:light;
 }
 .myui-a[data-theme="dark"] {
   --mua-bg:#1e1e1e; --mua-fg:#f3f3f3; --mua-card:#2a2a2a; --mua-popover:#2f2f2f;
   --mua-muted:#2f2f2f; --mua-muted-fg:#b7b7b7; --mua-secondary:#373737;
-  --mua-primary:#0e72bc; --mua-border:#ffffff1a; --mua-ring:#1a75c5;
+  --mua-primary:#0e72bc; --mua-border:#ffffff1a; --mua-ring:#81bfff;
   --mua-panel:rgb(11 15 23 / .95); --mua-panel-line:rgb(255 255 255 / .05);
   --mua-panel-shadow:0 20px 60px -25px rgb(0 0 0 / .7);
   --mua-glow-opacity:.12; --mua-cta-opacity:.08; color-scheme:dark;
@@ -28,14 +29,16 @@
 .myui-a button, .myui-a summary {font:inherit; color:inherit; cursor:pointer}
 .myui-a button {border:0; background:none}
 .myui-a button:disabled {opacity:.5; cursor:default}
-.myui-a :where(a,button,summary):focus-visible {outline:3px solid var(--mua-ring); outline-offset:4px}
+.myui-a :where(a,button,summary,[tabindex="0"]):focus-visible {outline:3px solid var(--mua-ring); outline-offset:2px}
+.myui-a :is(.mua-code-block,.mua-demo-tab,.mua-switch button,#protocol-panel):focus-visible {outline-offset:-3px}
+.myui-a :where(a,button,summary,[tabindex]) {scroll-margin-top:80px}
 .myui-a svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0}
 .myui-a .mua-sprite {position:absolute; width:0; height:0; overflow:hidden}
 .myui-a .mua-container {width:100%; max-width:1152px; margin-inline:auto; min-width:0}
 .myui-a :where(#features,#workflow,#demo,#footer) {scroll-margin-top:96px}
 .myui-a .mua-muted {color:var(--mua-muted-fg)}
 .myui-a .mua-sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
-.myui-a .mua-skip {position:fixed; z-index:100; left:24px; top:12px; transform:translateY(-200%); padding:10px 16px; background:var(--mua-primary); color:white; border-radius:10px}
+.myui-a .mua-skip {position:fixed; z-index:100; left:24px; top:12px; transform:translateY(-200%); padding:10px 16px; background:var(--mua-primary); color:#091d30; border-radius:10px}
 .myui-a .mua-skip:focus {transform:none}
 .myui-a .mua-header {position:fixed; inset:0 0 auto; z-index:50; pointer-events:none}
 .myui-a .mua-shell {max-width:1280px; margin:auto; padding:0 24px; transition:all .7s var(--mua-ease); pointer-events:auto}
@@ -43,19 +46,24 @@
 .myui-a .mua-header.is-scrolled .mua-shell {max-width:832px; padding:12px 12px 0}
 .myui-a .mua-header.is-scrolled .mua-nav {height:48px; padding:0 6px 0 16px; border-radius:16px; background:color-mix(in srgb,var(--mua-bg) 60%,transparent); box-shadow:0 2px 16px -6px rgb(0 0 0 / .08),0 0 0 .5px color-mix(in srgb,var(--mua-border) 50%,transparent); backdrop-filter:blur(40px); -webkit-backdrop-filter:blur(40px)}
 .myui-a[data-theme="dark"] .mua-header.is-scrolled .mua-nav {box-shadow:0 2px 16px -6px rgb(0 0 0 / .4),0 0 0 .5px var(--mua-border)}
-.myui-a .mua-brand {display:inline-flex; align-items:center; gap:10px; flex-shrink:0; font-size:16px; font-weight:700; letter-spacing:-.04em}
+.myui-a .mua-brand {display:inline-flex; align-items:center; gap:10px; flex-shrink:0; max-width:40%; font-size:16px; font-weight:700; letter-spacing:-.04em}
+.myui-a .mua-brand span {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .myui-a .mua-brand .mua-mark {width:28px; height:28px; stroke:none; transition:transform .3s}
 .myui-a .mua-brand:hover .mua-mark {transform:scale(1.05)}
 .myui-a .mua-navlinks,.myui-a .mua-tools {display:none; align-items:center; gap:2px}
+.myui-a .mua-desktop-tools {display:flex; align-items:center; min-width:0}
+.myui-a .mua-navlinks {min-width:0; overflow-x:auto; padding:5px; scrollbar-width:thin}
+.myui-a .mua-navlinks a {flex:none}
 .myui-a .mua-navlinks a {padding:6px 10px; color:var(--mua-muted-fg); font-size:13px; font-weight:500; white-space:nowrap; border-radius:8px; transition:color .2s,background .2s}
 .myui-a .mua-navlinks a:hover {color:var(--mua-fg); background:color-mix(in srgb,var(--mua-muted) 50%,transparent)}
-.myui-a .mua-tools {margin-left:8px}
+.myui-a .mua-tools {margin-left:8px; flex-shrink:0}
 .myui-a .mua-divider {height:16px; width:1px; margin-inline:6px; background:color-mix(in srgb,var(--mua-border) 40%,transparent)}
 .myui-a .mua-icon-btn {position:relative; width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; transition:background .2s; flex-shrink:0}
 .myui-a .mua-icon-btn:hover {background:var(--mua-muted)}
-.myui-a .mua-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 20px; border:1px solid transparent; border-radius:12px; font-size:14px; font-weight:500; white-space:nowrap; transition:background .2s,border-color .2s,transform .2s}
-.myui-a .mua-btn-primary {background:var(--mua-primary); color:white}
-.myui-a .mua-btn-primary:hover {background:color-mix(in srgb,var(--mua-primary) 82%,var(--mua-fg))}
+.myui-a .mua-btn {display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 20px; border:1px solid transparent; border-radius:12px; font-size:14px; font-weight:500; max-width:100%; text-align:center; transition:background .2s,border-color .2s,transform .2s}
+.myui-a .mua-btn-primary {background:var(--mua-primary); color:#091d30}
+.myui-a[data-theme="dark"] :is(.mua-btn-primary,.mua-skip) {color:white}
+.myui-a .mua-btn-primary:hover {background:color-mix(in srgb,var(--mua-primary) 88%,var(--mua-bg))}
 .myui-a .mua-btn-outline {background:color-mix(in srgb,var(--mua-bg) 10%,transparent); border-color:color-mix(in srgb,var(--mua-border) 50%,transparent); box-shadow:inset 0 1px color-mix(in srgb,var(--mua-fg) 3%,transparent)}
 .myui-a .mua-btn-outline:hover {background:color-mix(in srgb,var(--mua-muted) 50%,transparent); border-color:var(--mua-border)}
 .myui-a .mua-btn .mua-arrow {width:16px; height:16px; transition:transform .2s}
@@ -63,13 +71,15 @@
 .myui-a .mua-btn-small {min-height:32px; height:32px; padding:6px 14px; border-radius:9px; font-size:12px}
 .myui-a .mua-mobile-tools {display:flex; gap:2px; align-items:center}
 .myui-a .mua-dropdown,.myui-a .mua-popup-host {position:relative}
+.myui-a :is(.mua-menu,.mua-notice) {max-height:calc(100svh - 80px); overflow:auto; overscroll-behavior:contain}
 .myui-a .mua-dropdown>summary {list-style:none}
 .myui-a .mua-dropdown>summary::-webkit-details-marker {display:none}
 .myui-a .mua-menu {position:absolute; right:0; top:calc(100% + 8px); min-width:156px; padding:5px; border:1px solid var(--mua-border); border-radius:10px; background:var(--mua-popover); color:var(--mua-fg); box-shadow:0 10px 24px rgb(0 0 0 / .16); z-index:65}
 .myui-a .mua-menu button {display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; border-radius:6px; padding:8px 10px; font-size:13px}
 .myui-a .mua-menu button:hover,.myui-a .mua-menu button[aria-pressed="true"] {background:var(--mua-secondary)}
 .myui-a .mua-menu button[aria-pressed="true"]::after {content:"✓"; color:var(--mua-primary); margin-left:12px}
-.myui-a .mua-unread {position:absolute; top:0; right:-1px; min-width:15px; height:15px; padding:0 3px; border-radius:99px; font-size:9px; background:rgb(239 68 68 / .2); color:#ef7777; line-height:15px}
+.myui-a .mua-unread {position:absolute; top:0; right:-1px; min-width:15px; height:15px; padding:0 3px; border-radius:99px; font-size:9px; background:rgb(239 68 68 / .2); color:#8c1820; line-height:15px}
+.myui-a[data-theme="dark"] .mua-unread {color:#ffb4b4}
 .myui-a .mua-notice {position:absolute; top:calc(100% + 8px); right:0; width:min(416px,calc(100vw - 16px)); padding:12px; background:var(--mua-popover); border:1px solid var(--mua-border); border-radius:12px; box-shadow:0 10px 35px rgb(0 0 0 / .22)}
 .myui-a .mua-notice h2 {font-size:14px; font-weight:600}
 .myui-a .mua-notice-sub {font-size:12px; color:var(--mua-muted-fg); margin:4px 0 12px}
@@ -85,39 +95,39 @@
 .myui-a .mua-hero {position:relative; isolation:isolate; overflow:hidden; padding:96px 24px 64px}
 .myui-a .mua-glow,.myui-a .mua-grid {position:absolute; inset:0; z-index:-1; pointer-events:none}
 .myui-a .mua-hero .mua-glow {opacity:var(--mua-glow-opacity); background:radial-gradient(ellipse 60% 50% at 20% 20%,rgb(83 166 250 / .8) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 80% 15%,rgb(0 166 175 / .6) 0%,transparent 70%),radial-gradient(ellipse 40% 35% at 40% 80%,rgb(155 147 230 / .4) 0%,transparent 70%)}
-.myui-a .mua-grid {background-image:linear-gradient(to right,var(--mua-border) 1px,transparent 1px),linear-gradient(to bottom,var(--mua-border) 1px,transparent 1px); background-size:64px 64px; opacity:.08; mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,black 20%,transparent 100%); -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,black 20%,transparent 100%)}
+.myui-a .mua-grid {background-image:linear-gradient(to right,var(--mua-border) 1px,transparent 1px),linear-gradient(to bottom,var(--mua-border) 1px,transparent 1px); background-size:var(--mua-grid-size) var(--mua-grid-size); opacity:var(--mua-grid-opacity); mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,black 20%,transparent 100%); -webkit-mask-image:radial-gradient(ellipse 60% 50% at 50% 30%,black 20%,transparent 100%)}
 .myui-a .mua-hero-layout {display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:48px}
 .myui-a .mua-hero-copy {display:flex; align-items:flex-start; flex-direction:column; min-width:0}
-.myui-a .mua-badge {display:inline-flex; align-items:center; gap:6px; padding:6px 12px; margin-bottom:20px; border:1px solid rgb(59 130 246 / .2); border-radius:999px; background:rgb(59 130 246 / .05); color:#2563eb; font-size:11px; font-weight:500}
+.myui-a .mua-badge {display:inline-flex; align-items:center; gap:6px; padding:6px 12px; margin-bottom:20px; border:1px solid rgb(59 130 246 / .2); border-radius:999px; background:rgb(59 130 246 / .05); color:#1547a8; font-size:11px; font-weight:500}
 .myui-a[data-theme="dark"] .mua-badge {border-color:rgb(81 162 255 / .2); background:rgb(81 162 255 / .05); color:#51a2ff}
 .myui-a .mua-ping {position:relative; width:6px; height:6px; background:#51a2ff; border-radius:50%; flex-shrink:0}
 .myui-a .mua-ping::before {content:""; position:absolute; inset:0; background:inherit; border-radius:inherit; animation:mua-ping 1s cubic-bezier(0,0,.2,1) infinite}
 .myui-a .mua-title {font-size:clamp(36px,4.5vw,52px); font-weight:700; line-height:1.15; letter-spacing:-.025em; overflow-wrap:anywhere}
-.myui-a .mua-gradient {background:linear-gradient(90deg,#51a2ff,#a684ff,#ad46ff); background-clip:text; -webkit-background-clip:text; color:transparent}
-.myui-a .mua-lead {max-width:576px; margin-top:20px; font-size:16px; line-height:1.625; color:color-mix(in srgb,var(--mua-muted-fg) 80%,transparent)}
+.myui-a .mua-gradient {background:linear-gradient(90deg,#1355c4,#6b42d2,#8a2dce); background-clip:text; -webkit-background-clip:text; color:transparent}
+.myui-a[data-theme="dark"] .mua-gradient {background-image:linear-gradient(90deg,#51a2ff,#a684ff,#ad46ff)}
+.myui-a .mua-lead {max-width:576px; margin-top:20px; font-size:16px; line-height:1.625; color:var(--mua-muted-fg)}
 .myui-a .mua-actions {display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:32px}
 .myui-a .mua-apps {width:100%; max-width:576px; margin-top:40px}
-.myui-a .mua-apps-label {font-size:10px; font-weight:700; letter-spacing:.15em; color:color-mix(in srgb,var(--mua-muted-fg) 50%,transparent)}
-.myui-a .mua-apps-desc {font-size:12px; margin-top:4px; color:color-mix(in srgb,var(--mua-muted-fg) 60%,transparent); line-height:1.625}
+.myui-a .mua-apps-label {font-size:10px; font-weight:700; letter-spacing:.15em; color:var(--mua-muted-fg)}
+.myui-a .mua-apps-desc {font-size:12px; margin-top:4px; color:var(--mua-muted-fg); line-height:1.625}
 .myui-a .mua-app-list {display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:16px}
 .myui-a .mua-app-pill {display:inline-flex; align-items:center; gap:12px; padding:10px 20px; border:1px solid color-mix(in srgb,var(--mua-border) 40%,transparent); background:color-mix(in srgb,var(--mua-muted) 15%,transparent); border-radius:999px; font-size:14px; font-weight:500; color:color-mix(in srgb,var(--mua-fg) 80%,transparent); transition:all .3s}
 .myui-a .mua-app-pill:hover {transform:scale(1.02); border-color:var(--mua-border); background:color-mix(in srgb,var(--mua-muted) 30%,transparent)}
-.myui-a .mua-app-pill svg {width:24px; height:24px; color:#5d9ede}
-.myui-a .mua-app-pill.is-decorative {cursor:default; color:var(--mua-muted-fg)}
-.myui-a .mua-demo {width:100%; max-width:672px; margin:32px auto 0; overflow:hidden; border:1px solid var(--mua-panel-line); border-radius:16px; background:var(--mua-panel); backdrop-filter:blur(4px); box-shadow:var(--mua-panel-shadow); min-width:0; --mua-protocol:#059669}
+.myui-a .mua-app-pill svg {width:24px; height:24px; color:var(--mua-ring)}
+.myui-a .mua-demo {width:100%; max-width:672px; margin:32px auto 0; overflow:hidden; border:1px solid var(--mua-panel-line); border-radius:16px; background:var(--mua-panel); backdrop-filter:blur(4px); box-shadow:var(--mua-panel-shadow); min-width:0; --mua-protocol:#047454}
 .myui-a[data-theme="dark"] .mua-demo {border-color:rgb(255 255 255 / .06)}
-.myui-a .mua-demo[data-protocol="responses"] {--mua-protocol:#d97706}
-.myui-a .mua-demo[data-protocol="claude"] {--mua-protocol:#2563eb}
-.myui-a .mua-demo[data-protocol="gemini"] {--mua-protocol:#7c3aed}
+.myui-a .mua-demo[data-protocol="responses"] {--mua-protocol:#96500a}
+.myui-a .mua-demo[data-protocol="claude"] {--mua-protocol:#174bb7}
+.myui-a .mua-demo[data-protocol="gemini"] {--mua-protocol:#6b2cce}
 .myui-a[data-theme="dark"] .mua-demo {--mua-protocol:#34d399}
 .myui-a[data-theme="dark"] .mua-demo[data-protocol="responses"] {--mua-protocol:#fbbf24}
 .myui-a[data-theme="dark"] .mua-demo[data-protocol="claude"] {--mua-protocol:#60a5fa}
 .myui-a[data-theme="dark"] .mua-demo[data-protocol="gemini"] {--mua-protocol:#a78bfa}
 .myui-a .mua-demo-top {display:flex; align-items:center; gap:1px; padding:0 8px; border-bottom:1px solid var(--mua-panel-line)}
-.myui-a .mua-demo-tab {font-size:11px; font-weight:500; padding:10px 8px; border-bottom:2px solid transparent; margin-bottom:-1px; color:color-mix(in srgb,var(--mua-fg) 40%,transparent); white-space:nowrap}
+.myui-a .mua-demo-tab {font-size:11px; font-weight:500; padding:10px 8px; border-bottom:2px solid transparent; margin-bottom:-1px; color:var(--mua-muted-fg); white-space:nowrap}
 .myui-a .mua-demo-tab:hover {color:var(--mua-fg)}
 .myui-a .mua-demo-tab[aria-selected="true"] {color:var(--mua-protocol); border-bottom-color:var(--mua-protocol)}
-.myui-a .mua-ok {margin-left:auto; display:flex; align-items:center; gap:8px; padding-right:8px; font:400 9px var(--mua-mono); color:color-mix(in srgb,var(--mua-fg) 40%,transparent); white-space:nowrap}
+.myui-a .mua-ok {margin-left:auto; display:flex; align-items:center; gap:8px; padding-right:8px; font:500 10px var(--mua-mono); color:var(--mua-muted-fg); white-space:nowrap}
 .myui-a .mua-ok::before {content:""; width:6px; height:6px; flex-shrink:0; background:#10b981; border-radius:50%; box-shadow:0 0 8px rgb(16 185 129 / .45)}
 .myui-a .mua-endpoint {display:flex; align-items:center; gap:10px; padding:12px 20px; border-bottom:1px solid var(--mua-panel-line); min-width:0}
 .myui-a .mua-method {background:color-mix(in srgb,var(--mua-protocol) 10%,transparent); color:var(--mua-protocol); font:600 10px var(--mua-mono); letter-spacing:.05em; padding:2px 6px; border-radius:6px; flex-shrink:0}
@@ -128,27 +138,31 @@
 .myui-a :where(.mua-code-block,.mua-notice-body) {scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--mua-fg) 16%,transparent) transparent}
 .myui-a .mua-code-block+.mua-code-block {border-top:1px solid var(--mua-panel-line); background:color-mix(in srgb,var(--mua-muted) 20%,transparent)}
 .myui-a[data-theme="dark"] .mua-code-block+.mua-code-block {background:rgb(255 255 255 / .015)}
-.myui-a .mua-code-label {font-size:10px; line-height:1.2; font-weight:600; letter-spacing:.18em; color:color-mix(in srgb,var(--mua-fg) 30%,transparent); margin-bottom:6px; text-transform:uppercase}
-.myui-a .mua-code {font:400 12.5px/1.55 var(--mua-mono); white-space:pre-wrap; overflow-wrap:anywhere; color:color-mix(in srgb,var(--mua-fg) 55%,transparent); transition:opacity .2s}
+.myui-a .mua-code-head {display:flex; align-items:center; justify-content:space-between; margin-bottom:6px}
+.myui-a .mua-copy {display:grid; place-items:center; margin-block:-7px; width:28px; height:26px; border-radius:6px; color:var(--mua-muted-fg)}
+.myui-a .mua-copy:hover {color:var(--mua-fg); background:var(--mua-secondary)}
+.myui-a .mua-copy svg {width:15px; height:15px}
+.myui-a .mua-code-label {font-size:10px; line-height:1.2; font-weight:600; letter-spacing:.18em; color:var(--mua-muted-fg); text-transform:uppercase}
+.myui-a .mua-code {font:400 12.5px/1.55 var(--mua-mono); white-space:pre-wrap; overflow-wrap:anywhere; color:var(--mua-muted-fg); transition:opacity .2s}
 .myui-a .mua-demo.is-changing :where(.mua-code,.mua-path) {opacity:0}
-.myui-a .mua-command {color:#059669}
+.myui-a .mua-command {color:#047454}
 .myui-a .mua-flag {color:#2563eb}
 .myui-a .mua-key {color:#0369a1}
-.myui-a .mua-string {color:#a16207}
+.myui-a .mua-string {color:#935407}
 .myui-a .mua-number {color:#7c3aed}
 .myui-a[data-theme="dark"] .mua-command {color:#34d399}
 .myui-a[data-theme="dark"] .mua-flag {color:#60a5fa}
 .myui-a[data-theme="dark"] .mua-key {color:#7dd3fc}
 .myui-a[data-theme="dark"] .mua-string {color:#fcd34d}
 .myui-a[data-theme="dark"] .mua-number {color:#c4b5fd}
-.myui-a .mua-demo-footer {display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 20px; border-top:1px solid var(--mua-panel-line); background:color-mix(in srgb,var(--mua-muted) 30%,transparent); font:400 9px var(--mua-mono); color:color-mix(in srgb,var(--mua-fg) 40%,transparent)}
+.myui-a .mua-demo-footer {display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 20px; border-top:1px solid var(--mua-panel-line); background:color-mix(in srgb,var(--mua-muted) 30%,transparent); font:400 9px var(--mua-mono); color:var(--mua-muted-fg)}
 .myui-a[data-theme="dark"] .mua-demo-footer {background:rgb(255 255 255 / .02)}
 .myui-a .mua-metrics {display:flex; gap:8px; flex-wrap:wrap; font-variant-numeric:tabular-nums}
 .myui-a .mua-metrics span+span::before {content:"·"; margin-right:8px; color:color-mix(in srgb,var(--mua-fg) 15%,transparent)}
-.myui-a .mua-demo-meta {display:flex; align-items:center; gap:8px; font-size:9px; flex-shrink:0}
-.myui-a .mua-pause {display:flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:5px}
+.myui-a .mua-demo-meta {display:flex; align-items:center; gap:8px; font-size:10px; flex-shrink:0}
+.myui-a .mua-pause {display:flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:5px}
 .myui-a .mua-pause:hover {background:var(--mua-muted)}
-.myui-a .mua-pause svg {width:12px; height:12px}
+.myui-a .mua-pause svg {width:14px; height:14px}
 .myui-a .mua-stats {border-block:1px solid color-mix(in srgb,var(--mua-border) 40%,transparent); background:color-mix(in srgb,var(--mua-muted) 10%,transparent); padding:40px 24px}
 .myui-a .mua-stats-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; text-align:center}
 .myui-a .mua-stat-value {font-size:24px; font-weight:700; letter-spacing:-.025em; font-variant-numeric:tabular-nums}
@@ -175,7 +189,7 @@
 .myui-a .mua-nodes {display:grid; gap:8px; margin-top:16px}
 .myui-a .mua-node {display:flex; gap:8px; align-items:center; font-size:12px; color:var(--mua-muted-fg)}
 .myui-a .mua-node span:first-child {width:24px; height:24px; border-radius:50%; display:grid; place-items:center; background:var(--mua-muted); border:1px solid color-mix(in srgb,var(--mua-border) 40%,transparent); font-size:10px; font-weight:700}
-.myui-a .mua-node:nth-child(2) span:first-child {background:rgb(59 130 246 / .2); border-color:rgb(59 130 246 / .3); color:#3b82f6}
+.myui-a .mua-node:nth-child(2) span:first-child {background:rgb(59 130 246 / .2); border-color:rgb(59 130 246 / .3); color:var(--mua-ring)}
 .myui-a .mua-node i {height:1px; flex:1; background:color-mix(in srgb,var(--mua-border) 40%,transparent)}
 .myui-a .mua-dev-visual {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px; font-size:12px; color:var(--mua-muted-fg)}
 .myui-a .mua-avatar-stack {display:flex; padding-right:2px}
@@ -200,15 +214,15 @@
 .myui-a .mua-cta {position:relative; isolation:isolate; overflow:hidden}
 .myui-a .mua-cta .mua-glow {opacity:var(--mua-cta-opacity); background:radial-gradient(ellipse 50% 50% at 30% 50%,rgb(76 157 240 / .7) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 70% 40%,rgb(0 161 170 / .5) 0%,transparent 70%)}
 .myui-a .mua-cta-inner {max-width:672px; margin:auto; text-align:center}
-.myui-a .mua-cta p {max-width:448px; margin:20px auto 0; font-size:14px; line-height:1.625; color:color-mix(in srgb,var(--mua-muted-fg) 80%,transparent)}
+.myui-a .mua-cta p {max-width:448px; margin:20px auto 0; font-size:14px; line-height:1.625; color:var(--mua-muted-fg)}
 .myui-a .mua-cta .mua-actions {justify-content:center}
 .myui-a .mua-footer {border-top:1px solid color-mix(in srgb,var(--mua-border) 40%,transparent); padding:20px 24px}
 .myui-a .mua-footer-bar {display:flex; flex-direction:column; align-items:center; gap:16px; padding:16px; border:1px solid color-mix(in srgb,var(--mua-border) 50%,transparent); border-radius:16px; background:color-mix(in srgb,var(--mua-muted) 20%,transparent); color:var(--mua-muted-fg); font-size:12px; text-align:center}
-.myui-a .mua-footer-credit {width:100%; padding-top:16px; border-top:1px solid var(--mua-border); font-size:11px; color:color-mix(in srgb,var(--mua-muted-fg) 60%,transparent)}
-.myui-a .mua-mobile-menu {position:fixed; inset:0; margin:0; max-width:none; max-height:none; width:100%; height:100svh; border:0; padding:0; background:color-mix(in srgb,var(--mua-bg) 98%,transparent); color:var(--mua-fg); backdrop-filter:blur(12px)}
+.myui-a .mua-footer-credit {width:100%; padding-top:16px; border-top:1px solid var(--mua-border); font-size:11px; color:var(--mua-muted-fg)}
+.myui-a .mua-mobile-menu {position:fixed; inset:0; margin:0; max-width:none; max-height:none; width:100%; height:100dvh; border:0; padding:0; overscroll-behavior:contain; background:color-mix(in srgb,var(--mua-bg) 98%,transparent); color:var(--mua-fg); backdrop-filter:blur(12px)}
 .myui-a .mua-mobile-menu::backdrop {background:rgb(0 0 0 / .1)}
 .myui-a .mua-mobile-top {height:64px; padding:0 24px; display:flex; align-items:center; justify-content:space-between}
-.myui-a .mua-mobile-menu nav {display:flex; flex-direction:column; padding:12px 24px 24px; gap:6px; overflow:auto; max-height:calc(100svh - 148px)}
+.myui-a .mua-mobile-menu nav {display:flex; flex-direction:column; padding:12px 24px 24px; gap:6px; overflow:auto; max-height:max(80px,calc(100dvh - 149px))}
 .myui-a .mua-mobile-menu nav a {padding:14px 8px; font-size:16px; color:var(--mua-muted-fg); border-radius:10px}
 .myui-a .mua-mobile-menu nav a:hover {background:var(--mua-muted); color:var(--mua-fg)}
 .myui-a .mua-mobile-bottom {padding:20px 24px; border-top:1px solid var(--mua-border)}
@@ -219,7 +233,7 @@
 .myui-a .mua-guide h2 {font-size:20px; font-weight:600}
 .myui-a .mua-guide p {font-size:14px; color:var(--mua-muted-fg); line-height:1.8}
 .myui-a .mua-guide pre {padding:16px; margin:20px 0; border:1px solid var(--mua-border); border-radius:10px; background:var(--mua-bg); white-space:pre-wrap; overflow-wrap:anywhere; font:12px/1.6 var(--mua-mono)}
-.myui-a .mua-toast {position:fixed; z-index:100; bottom:24px; left:50%; transform:translateX(-50%); max-width:calc(100vw - 32px); padding:12px 20px; border:1px solid var(--mua-border); border-radius:12px; background:var(--mua-popover); color:var(--mua-fg); box-shadow:0 8px 30px rgb(0 0 0 / .2); font-size:13px}
+.myui-a .mua-toast {position:fixed; z-index:100; bottom:24px; left:50%; transform:translateX(-50%); width:max-content; max-width:calc(100vw - 32px); padding:12px 20px; border:1px solid var(--mua-border); border-radius:12px; background:var(--mua-popover); color:var(--mua-fg); box-shadow:0 8px 30px rgb(0 0 0 / .2); font-size:13px}
 .myui-a .mua-reveal {--mua-delay:0ms}
 .myui-a .mua-reveal.is-waiting {opacity:0; transform:translateY(24px)}
 .myui-a .mua-reveal.is-visible {animation:mua-fade-up .6s var(--mua-ease) both; animation-delay:var(--mua-delay)}
@@ -260,7 +274,7 @@
   .myui-a .mua-hero-layout {grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px}
   .myui-a .mua-demo {margin-top:0}
 }
-@media (max-width:720px) and (min-width:640px) {
+@media (max-width:767px) and (min-width:640px) {
   .myui-a .mua-shell {padding-inline:12px}
   .myui-a .mua-brand {font-size:14px; gap:6px}
   .myui-a .mua-nav {gap:4px}
@@ -269,15 +283,37 @@
   .myui-a .mua-divider {margin-inline:2px}
   .myui-a .mua-icon-btn {width:32px}
 }
+@media (max-width:479px) {
+  .myui-a .mua-hero-layout {gap:20px}
+  .myui-a .mua-actions,.myui-a .mua-app-list {gap:8px}
+  .myui-a .mua-app-pill {font-size:13px; padding:10px 12px; gap:6px}
+  .myui-a .mua-app-pill svg {width:18px; height:18px}
+  .myui-a .mua-btn {padding-inline:14px}
+  .myui-a .mua-demo-tab {min-height:44px}
+  .myui-a .mua-models {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:420px) {
   .myui-a .mua-demo-top {padding-inline:6px}
-  .myui-a .mua-demo-tab {padding-inline:7px; font-size:10px}
-  .myui-a .mua-ok {font-size:8px; gap:5px; padding-right:4px}
-  .myui-a .mua-demo-footer {padding-inline:14px; align-items:flex-start}
-  .myui-a .mua-demo-meta {gap:3px; font-size:8px}
-  .myui-a .mua-metrics {gap:5px; font-size:8px}
+  .myui-a .mua-demo-tab {padding-inline:6px; font-size:11px}
+  .myui-a .mua-ok {font-size:9px; gap:5px; padding-right:4px}
+  .myui-a .mua-demo-footer {padding-inline:12px; flex-wrap:wrap}
+  .myui-a .mua-demo-meta {gap:3px; font-size:9px}
+  .myui-a .mua-metrics {gap:5px; font-size:9px}
   .myui-a .mua-metrics span+span::before {margin-right:5px}
 }
+@media (max-width:359px) {
+  .myui-a :is(.mua-hero,.mua-section,.mua-shell,.mua-mobile-top) {padding-inline:16px}
+  .myui-a .mua-btn,.myui-a .mua-app-pill {padding-inline:9px; font-size:12px; gap:4px}
+  .myui-a .mua-app-pill svg {width:16px; height:16px}
+  .myui-a .mua-demo-tab {padding-inline:4px}
+  .myui-a .mua-demo-footer {padding-inline:8px; gap:4px}
+}
+@media (forced-colors:active) {
+  .myui-a .mua-gradient {color:CanvasText}
+  .myui-a .mua-demo-tab[aria-selected="true"] {border-color:Highlight}
+  .myui-a .mua-switch button[aria-selected="true"] {outline:2px solid Highlight}
+}
+.myui-a[data-static] :is([data-guide],.mua-tools,.mua-mobile-tools,.mua-apps,.mua-demo-top,.mua-pause,.mua-copy) {display:none}
 @media (prefers-reduced-motion:no-preference) {
   .myui-a :where(button,.mua-btn):not(:disabled):active {transform:scale(.98)}
   .myui-a .mua-mobile-menu[open] nav a {animation:mua-fade-up .4s var(--mua-ease) both; animation-delay:calc(var(--mua-order,0)*40ms)}

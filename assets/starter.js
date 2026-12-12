@@ -35,6 +35,7 @@
   }
   const translations = $$('[data-en]').map(node => ({node, zh:node.textContent, en:node.dataset.en}));
   const labelMap = new Map([
+    ['复制请求示例','Copy sample request'], ['复制响应示例','Copy sample response'],
     ['更改语言','Change language'], ['切换主题','Change theme'], ['通知','Notifications'],
     ['打开导航菜单','Open navigation'], ['关闭导航菜单','Close navigation'],
     ['关闭指南','Close guide'], ['切换深浅主题','Toggle light or dark theme'],
@@ -72,9 +73,18 @@
     dropdown.querySelector('summary').focus();
     toast('已切换为简体中文', 'Language changed to English');
   }));
-  $$('.mua-dropdown').forEach(node => node.addEventListener('toggle', () => {
-    if (node.open) { closeDetails(node); closeNotice(false); }
-  }));
+  $$('.mua-dropdown').forEach(node => {
+    node.addEventListener('toggle', () => {
+      if (node.open) { closeDetails(node); closeNotice(false); }
+    });
+    node.querySelector('summary').addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      node.open = true;
+      const items = node.querySelectorAll('button');
+      items[event.key === 'ArrowDown' ? 0 : items.length - 1].focus();
+    });
+  });
   $$('.mua-menu').forEach(menu => menu.addEventListener('keydown', event => {
     const items = [...menu.querySelectorAll('button')];
     const i = items.indexOf(document.activeElement);
@@ -115,7 +125,10 @@
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) { guide.close(); syncScrollLock(); }
   });
   matchMedia('(min-width:640px)').addEventListener('change', event => {
+    const restore = mobile.open || Boolean($('.mua-dropdown[open]')) || !notice.hidden;
+    closeDetails(); closeNotice(false);
     if (event.matches && mobile.open) { mobile.close(); syncScrollLock(); }
+    if (restore) $('#mua-header .mua-brand').focus({preventScroll:true});
   });
 
   // Non-modal, anchored notification panel.
@@ -166,10 +179,12 @@
     }));
   }
   tabKeyboard(noticeTabs, node => selectNotice(node.dataset.noticeTab));
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.mua-dropdown')) closeDetails();
+  function dismissOutside(event) {
+    closeDetails(event.target.closest('.mua-dropdown'));
     if (!event.target.closest('.mua-popup-host')) closeNotice(false);
-  });
+  }
+  document.addEventListener('focusin', dismissOutside);
+  document.addEventListener('click', dismissOutside);
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     const open = $('.mua-dropdown[open]');
@@ -234,6 +249,7 @@
     const lines = [`curl -X POST "${data.path}"${slash}`, ...data.headers.map(value => `  -H "${value}"${slash}`), "  -d '{", ...data.body.map(value => `    ${value}`), "  }'"];
     highlight(lines.join('\n'), $('#mua-request'));
     highlight(data.response, $('#mua-response'));
+    $$('.mua-code-block').forEach(block => { block.scrollTop = 0; });
     $('#mua-latency').textContent = `${data.latency} MS`;
     $('#mua-tokens').textContent = `${data.tokens} TOKENS`;
     $('#mua-cost').textContent = `COST $${data.cost}`;
@@ -242,8 +258,8 @@
   }
   function changeProtocol(index, manual = false) {
     if (manual) { wantsAuto = false; configureAuto(); }
-    clearTimeout(transitionTimer);
-    if (motion.matches || index === activeIndex) { demo.classList.remove('is-changing'); renderProtocol(index); return; }
+    // Keep focus, aria-selected and the panel in sync even on fast key repeats.
+    if (manual || motion.matches || index === activeIndex) { renderProtocol(index); return; }
     demo.classList.add('is-changing');
     transitionTimer = setTimeout(() => { renderProtocol(index); demo.classList.remove('is-changing'); },220);
   }
@@ -257,28 +273,74 @@
   }
   function configureAuto() {
     clearInterval(autoTimer); autoTimer = undefined;
+    // Interrupting a fade must also cancel its pending content swap.
+    clearTimeout(transitionTimer);
+    demo.classList.remove('is-changing');
     if (wantsAuto && !motion.matches && !hovering && !document.hidden) autoTimer = setInterval(() => changeProtocol((activeIndex + 1) % protocols.length),4500);
     updatePause();
   }
   protocolTabs.forEach((node,index) => node.addEventListener('click', () => changeProtocol(index,true)));
   tabKeyboard(protocolTabs, node => changeProtocol(protocolTabs.indexOf(node),true));
-  pauseButton.addEventListener('click', () => { wantsAuto = !wantsAuto; configureAuto(); });
-  demo.addEventListener('mouseenter', () => { hovering = true; configureAuto(); });
-  demo.addEventListener('mouseleave', () => { hovering = false; configureAuto(); });
+  $$('[data-example]').forEach(node => node.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const index = protocols.findIndex(protocol => protocol.id === node.dataset.example);
+    changeProtocol(index, true);
+    demo.scrollIntoView({block:'nearest'});
+    protocolTabs[index].focus({preventScroll:true});
+  }));
+  $$('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+    wantsAuto = false; configureAuto();
+    const code = document.getElementById(button.dataset.copy);
+    const sample = code.textContent;
+    const previousFocus = document.activeElement;
+    try {
+      await navigator.clipboard.writeText(sample);
+      toast('已复制示例', 'Sample copied');
+    } catch {
+      if (code.textContent !== sample || document.activeElement !== previousFocus) return;
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      toast('已选中示例，请手动复制', 'Sample selected. Copy it manually.');
+    }
+  }));
+  pauseButton.addEventListener('click', () => {
+    wantsAuto = !wantsAuto;
+    if (wantsAuto) hovering = false;
+    configureAuto();
+  });
+  demo.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') { hovering = true; configureAuto(); }
+  });
+  demo.addEventListener('pointerleave', () => {
+    if (hovering) { hovering = false; configureAuto(); }
+  });
   demo.addEventListener('focusin', event => { if (!event.target.closest('#mua-auto-toggle')) { wantsAuto = false; configureAuto(); } });
   document.addEventListener('visibilitychange',configureAuto);
   renderProtocol(0); configureAuto();
+  root.removeAttribute('data-static');
 
   // Progressive enhancement: without JavaScript the full page and final counts remain visible.
   const reveals = $$('.mua-reveal');
   let revealObserver;
+  // Keyboard users can reach a link before its entrance animation finishes.
+  root.addEventListener('focusin', event => {
+    const reveal = event.target.closest('.mua-reveal');
+    if (reveal) {
+      revealObserver?.unobserve(reveal);
+      reveal.classList.remove('is-waiting','is-visible');
+    }
+  });
   if (!motion.matches && 'IntersectionObserver' in window) {
     try {
       revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.remove('is-waiting'); entry.target.classList.add('is-visible');
         revealObserver.unobserve(entry.target);
-      }), {threshold:.15,rootMargin:'0px 0px -40px 0px'});
+      }), {threshold:0,rootMargin:'0px 0px -40px 0px'});
       reveals.forEach(node => { node.style.setProperty('--mua-delay',`${Number(node.dataset.delay) || 0}ms`); node.classList.add('is-waiting'); revealObserver.observe(node); });
     } catch {
       reveals.forEach(node => node.classList.remove('is-waiting'));
@@ -307,11 +369,11 @@
   motion.addEventListener('change', () => {
     configureAuto();
     if (motion.matches) {
-      clearTimeout(transitionTimer); demo.classList.remove('is-changing');
       revealObserver?.disconnect(); countObserver?.disconnect();
       reveals.forEach(node => node.classList.remove('is-waiting'));
       counters.forEach(node => { node.textContent = node.dataset.count; });
     }
   });
   addEventListener('pagehide', () => { clearInterval(autoTimer); clearTimeout(transitionTimer); });
+  addEventListener('pageshow', event => { if (event.persisted) configureAuto(); });
 })();

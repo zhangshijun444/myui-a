@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="myui-a.css">
   <script src="starter.js" defer></script>
 </head>
-<body class="myui-a" data-theme="dark">
+<body class="myui-a" data-theme="dark" data-static>
   <svg class="mua-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="mua-brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56b9e9"/><stop offset="1" stop-color="#9562ef"/></linearGradient></defs>
     <symbol id="mua-mark" viewBox="0 0 28 28"><path fill="url(#mua-brand-gradient)" stroke="none" d="M3 20V8l5-3 6 10 6-10 5 3v12l-5 3V13l-6 10-6-10v10z"/></symbol>
@@ -32,7 +32,7 @@
     <symbol id="mua-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0c0 4 2 6 2 7H3c0-1 2-3 2-7m4 11h6"/></symbol>
     <symbol id="mua-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
     <symbol id="mua-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="mua-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="mua-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h1"/></symbol>
     <symbol id="mua-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
     <symbol id="mua-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
   </svg>
@@ -40,27 +40,28 @@
   <header class="mua-header" id="mua-header">
     <div class="mua-shell"><div class="mua-nav">
       <a href="#content" class="mua-brand" aria-label="MyUi-A 首页"><svg class="mua-mark" aria-hidden="true"><use href="#mua-mark"/></svg><span>MyUi-A</span></a>
-      <div style="display:flex;align-items:center;min-width:0">
+      <div class="mua-desktop-tools">
         <nav class="mua-navlinks" aria-label="主导航">
           <a href="#features" data-en="Features">产品能力</a><a href="#demo" data-en="Demo">示例面板</a><a href="#workflow" data-en="Workflow">工作流程</a><a href="#guide" data-guide data-en="Docs">文档</a><a href="#footer" data-en="About">关于</a>
         </nav>
         <div class="mua-tools">
           <span class="mua-divider" aria-hidden="true"></span>
-          <details class="mua-dropdown"><summary class="mua-icon-btn" aria-label="更改语言"><svg aria-hidden="true"><use href="#mua-language"/></svg></summary><div class="mua-menu" role="group" aria-label="界面语言"><button type="button" data-language="zh" aria-pressed="true">简体中文</button><button type="button" data-language="en" aria-pressed="false">English</button></div></details>
+          <details class="mua-dropdown"><summary class="mua-icon-btn" aria-label="更改语言"><svg aria-hidden="true"><use href="#mua-language"/></svg></summary><div class="mua-menu" role="group" aria-label="界面语言"><button type="button" lang="zh-CN" data-language="zh" aria-pressed="true">简体中文</button><button type="button" lang="en" data-language="en" aria-pressed="false">English</button></div></details>
           <details class="mua-dropdown"><summary class="mua-icon-btn" aria-label="切换主题"><svg aria-hidden="true" data-theme-icon><use href="#mua-moon"/></svg></summary><div class="mua-menu" role="group" aria-label="显示主题"><button type="button" data-set-theme="light" aria-pressed="false" data-en="Light">浅色</button><button type="button" data-set-theme="dark" aria-pressed="true" data-en="Dark">深色</button><button type="button" data-set-theme="system" aria-pressed="false" data-en="System">系统</button></div></details>
           <div class="mua-popup-host"><button class="mua-icon-btn" id="mua-notice-toggle" type="button" aria-label="通知" aria-expanded="false" aria-controls="mua-notice" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mua-bell"/></svg><span class="mua-unread" id="mua-unread">2</span></button>
             <div class="mua-notice" id="mua-notice" role="dialog" aria-labelledby="mua-notice-title" hidden>
               <h2 id="mua-notice-title" data-en="Updates">系统公告</h2><p class="mua-notice-sub" data-en="Product updates and release notes">产品更新与版本动态</p>
               <div class="mua-switch" role="tablist" aria-label="公告类型"><button role="tab" id="notice-tab" aria-controls="notice-panel" aria-selected="true" tabindex="0" data-notice-tab="notice" data-en="Notices">通知</button><button role="tab" id="timeline-tab" aria-controls="timeline-panel" aria-selected="false" tabindex="-1" data-notice-tab="timeline" data-en="Timeline">时间线</button></div>
               <div class="mua-notice-body" id="notice-panel" role="tabpanel" aria-labelledby="notice-tab" tabindex="0"><p data-en="Welcome to the MyUi-A design sample.">欢迎使用 MyUi-A 首页设计示例。</p><p data-en="Explore the charcoal background, subtle blue and cyan glow, masked grid, and responsive components.">在这里体验炭灰底色、低透明度蓝青光晕、遮罩网格与响应式组件。</p><p data-en="Protocol examples and metrics are local demonstration data.">协议示例与面板指标均为本地演示数据。</p></div>
-              <div class="mua-notice-body" id="timeline-panel" role="tabpanel" aria-labelledby="timeline-tab" tabindex="0" hidden><div class="mua-timeline"><p data-en="MyUi-A design sample released">MyUi-A 设计示例已就绪</p><time datetime="2026-10-18">2026-10-18</time><p data-en="Dark and light themes, four protocol examples, and mobile navigation.">深浅两套主题、四协议演示和移动端导航。</p></div></div>
+              <div class="mua-notice-body" id="timeline-panel" role="tabpanel" aria-labelledby="timeline-tab" tabindex="0" hidden><div class="mua-timeline"><p data-en="API viewer updated">协议面板更新</p><time datetime="2026-12-12">2026-12-12</time><p data-en="Copy a sample request or response and switch languages on mobile.">支持单独复制请求或响应示例，手机端也能切换语言。</p></div></div>
               <div class="mua-notice-bottom"><button class="mua-btn mua-btn-primary mua-btn-small" type="button" data-close-notice data-en="Close">关闭</button></div>
             </div>
           </div>
-          <span class="mua-divider" aria-hidden="true"></span><a class="mua-btn mua-btn-primary mua-btn-small" href="#demo" data-en="Start">开始使用</a>
+          <span class="mua-divider" aria-hidden="true"></span><a class="mua-btn mua-btn-primary mua-btn-small" href="#demo" data-en="Try it">查看示例</a>
         </div>
       </div>
       <div class="mua-mobile-tools">
+        <details class="mua-dropdown"><summary class="mua-icon-btn" aria-label="更改语言"><svg aria-hidden="true"><use href="#mua-language"/></svg></summary><div class="mua-menu" role="group" aria-label="界面语言"><button type="button" lang="zh-CN" data-language="zh" aria-pressed="true">简体中文</button><button type="button" lang="en" data-language="en" aria-pressed="false">English</button></div></details>
         <details class="mua-dropdown"><summary class="mua-icon-btn" aria-label="切换主题"><svg aria-hidden="true" data-theme-icon><use href="#mua-moon"/></svg></summary><div class="mua-menu" role="group" aria-label="显示主题"><button type="button" data-set-theme="light" aria-pressed="false" data-en="Light">浅色</button><button type="button" data-set-theme="dark" aria-pressed="true" data-en="Dark">深色</button><button type="button" data-set-theme="system" aria-pressed="false" data-en="System">系统</button></div></details>
         <button class="mua-icon-btn" id="mua-open-mobile" type="button" aria-label="打开导航菜单" aria-haspopup="dialog" aria-controls="mua-mobile-menu"><svg aria-hidden="true"><use href="#mua-menu"/></svg></button>
       </div>
@@ -72,30 +73,54 @@
       <div class="mua-glow" aria-hidden="true"></div><div class="mua-grid" aria-hidden="true"></div>
       <div class="mua-container mua-hero-layout">
         <div class="mua-hero-copy">
-          <div class="mua-badge mua-reveal" data-delay="0"><span class="mua-ping" aria-hidden="true"></span><span data-en="BUILT FOR AI APPLICATIONS">为 AI 应用而构建</span></div>
-          <h1 id="hero-title" class="mua-title mua-reveal" data-delay="60"><span data-en="One gateway,">一个入口，连接</span><br><span class="mua-gradient" data-en="endless AI possibilities">无限 AI 可能</span></h1>
-          <p class="mua-lead mua-reveal" data-delay="120" data-en="Connect models and tools through one consistent protocol. Give every request a clear, reliable place to work.">用统一协议连接模型与工具，在简洁、可靠的工作空间里管理每一次调用。</p>
-          <div class="mua-actions mua-reveal" data-delay="180"><a class="mua-btn mua-btn-primary" href="#demo"><span data-en="Get started">开始使用</span><svg class="mua-arrow" aria-hidden="true"><use href="#mua-arrow"/></svg></a><a class="mua-btn mua-btn-outline" href="#features" data-en="Explore features">查看能力</a><button type="button" class="mua-btn mua-btn-outline" data-guide><svg aria-hidden="true"><use href="#mua-book"/></svg><span data-en="Docs">文档</span></button></div>
-          <div class="mua-apps mua-reveal" data-delay="240"><p class="mua-apps-label" data-en="FAMILIAR WORKFLOWS">常用工作流支持</p><p class="mua-apps-desc" data-en="Keep the tools you know. Connect through familiar protocols.">保留熟悉的工具，通过标准协议开始连接。</p><div class="mua-app-list"><a class="mua-app-pill" href="#demo"><svg aria-hidden="true"><use href="#mua-spark"/></svg><span>AI Studio</span></a><a class="mua-app-pill" href="#demo"><svg aria-hidden="true"><use href="#mua-code"/></svg><span>Dev Tools</span></a><span class="mua-app-pill is-decorative"><svg aria-hidden="true"><use href="#mua-more"/></svg><span data-en="More">更多</span></span></div></div>
+          <div class="mua-badge mua-reveal" data-delay="0"><span class="mua-ping" aria-hidden="true"></span><span data-en="OFFLINE API DEMO">本地 API 演示</span></div>
+          <h1 id="hero-title" class="mua-title mua-reveal" data-delay="60"><span data-en="Four protocols.">四种协议，</span><br><span class="mua-gradient" data-en="One API viewer.">一屏看懂</span></h1>
+          <p class="mua-lead mua-reveal" data-delay="120" data-en="Compare sample requests, responses and token counts. Everything runs locally without an API key.">对照不同协议的请求、响应和词元用量。示例在本地运行，无需密钥。</p>
+          <noscript><p class="mua-lead">当前显示 Chat 的静态示例。启用 JavaScript 后可切换协议、语言和主题。</p></noscript>
+          <div class="mua-actions mua-reveal" data-delay="180"><a class="mua-btn mua-btn-primary" href="#demo"><span data-en="Try it">查看示例</span><svg class="mua-arrow" aria-hidden="true"><use href="#mua-arrow"/></svg></a><a class="mua-btn mua-btn-outline" href="#features" data-en="Features">产品能力</a><button type="button" class="mua-btn mua-btn-outline" data-guide><svg aria-hidden="true"><use href="#mua-book"/></svg><span data-en="Guide">指南</span></button></div>
+          <div class="mua-apps mua-reveal" data-delay="240">
+            <p class="mua-apps-label" data-en="QUICK ACCESS">快速查看</p>
+            <p class="mua-apps-desc" data-en="Pick an example to pause the carousel. Use ← and → to switch tabs.">选中示例后自动暂停轮播，按 ← 或 → 切换标签。</p>
+            <div class="mua-app-list">
+              <a class="mua-app-pill" href="#demo" data-example="chat"><svg aria-hidden="true"><use href="#mua-spark"/></svg>Chat</a>
+              <a class="mua-app-pill" href="#demo" data-example="responses"><svg aria-hidden="true"><use href="#mua-code"/></svg>Responses</a>
+              <a class="mua-app-pill" href="#workflow"><svg aria-hidden="true"><use href="#mua-bolt"/></svg><span data-en="Steps">步骤</span></a>
+            </div>
+          </div>
         </div>
         <div class="mua-reveal" data-delay="320">
-          <div class="mua-demo" id="demo" data-protocol="chat" aria-label="API 协议演示，使用本地示例数据" tabindex="-1">
-            <div class="mua-demo-top"><div role="tablist" aria-label="API 协议" style="display:flex;min-width:0"><button class="mua-demo-tab" type="button" role="tab" id="tab-chat" data-protocol-tab="chat" aria-selected="true" aria-controls="protocol-panel" tabindex="0">Chat</button><button class="mua-demo-tab" type="button" role="tab" id="tab-responses" data-protocol-tab="responses" aria-selected="false" aria-controls="protocol-panel" tabindex="-1">Responses</button><button class="mua-demo-tab" type="button" role="tab" id="tab-claude" data-protocol-tab="claude" aria-selected="false" aria-controls="protocol-panel" tabindex="-1">Claude</button><button class="mua-demo-tab" type="button" role="tab" id="tab-gemini" data-protocol-tab="gemini" aria-selected="false" aria-controls="protocol-panel" tabindex="-1">Gemini</button></div><span class="mua-ok" aria-label="示例状态码 200 OK">200 OK</span></div>
+          <div class="mua-demo" role="region" id="demo" data-protocol="chat" aria-label="API 协议演示，使用本地示例数据" tabindex="-1">
+            <div class="mua-demo-top"><div role="tablist" aria-label="API 协议" style="display:flex;min-width:0"><button class="mua-demo-tab" type="button" role="tab" id="tab-chat" data-protocol-tab="chat" aria-selected="true" aria-controls="protocol-panel" tabindex="0">Chat</button><button class="mua-demo-tab" type="button" role="tab" id="tab-responses" data-protocol-tab="responses" aria-selected="false" aria-controls="protocol-panel" tabindex="-1">Responses</button><button class="mua-demo-tab" type="button" role="tab" id="tab-claude" data-protocol-tab="claude" aria-selected="false" aria-controls="protocol-panel" tabindex="-1">Claude</button><button class="mua-demo-tab" type="button" role="tab" id="tab-gemini" data-protocol-tab="gemini" aria-selected="false" aria-controls="protocol-panel" tabindex="-1">Gemini</button></div><span class="mua-ok" role="img" aria-label="示例状态码 200 OK">200 OK</span></div>
             <div id="protocol-panel" role="tabpanel" aria-labelledby="tab-chat" tabindex="0" aria-live="off">
               <div class="mua-endpoint"><span class="mua-method">POST</span><code class="mua-path" id="mua-path" title="/v1/chat/completions">/v1/chat/completions</code></div>
-              <div class="mua-code-grid"><div class="mua-code-block"><p class="mua-code-label">Request</p><pre class="mua-code" id="mua-request">curl -X POST "/v1/chat/completions" \
+              <div class="mua-code-grid">
+                <div class="mua-code-block" tabindex="0" role="group" aria-labelledby="mua-request-label">
+                  <div class="mua-code-head">
+                    <p class="mua-code-label" id="mua-request-label" lang="en">Request</p>
+                    <button type="button" class="mua-copy" data-copy="mua-request" aria-label="复制请求示例"><svg aria-hidden="true"><use href="#mua-copy"/></svg></button>
+                  </div>
+                  <pre class="mua-code" id="mua-request">curl -X POST "/v1/chat/completions" \
   -H "Authorization: Bearer sk-••••" \
   -d '{
     "model": "your-model",
     "messages": [
       { "role": "user", "content": "..." }
     ]
-  }'</pre></div><div class="mua-code-block"><p class="mua-code-label">Response</p><pre class="mua-code" id="mua-response">{
+  }'</pre>
+                </div>
+                <div class="mua-code-block" tabindex="0" role="group" aria-labelledby="mua-response-label">
+                  <div class="mua-code-head">
+                    <p class="mua-code-label" id="mua-response-label" lang="en">Response</p>
+                    <button type="button" class="mua-copy" data-copy="mua-response" aria-label="复制响应示例"><svg aria-hidden="true"><use href="#mua-copy"/></svg></button>
+                  </div>
+                  <pre class="mua-code" id="mua-response">{
   "choices": [{ "message": { "content": "Hello, developer." } }],
   "usage": { "total_tokens": 27 }
-}</pre></div></div>
+}</pre>
+                </div>
+              </div>
             </div>
-            <div class="mua-demo-footer"><div class="mua-metrics"><span id="mua-latency">142 MS</span><span id="mua-tokens">27 TOKENS</span><span id="mua-cost">COST $0.00081</span></div><div class="mua-demo-meta"><span data-en="DEMO · SSE">演示数据 · SSE</span><button type="button" class="mua-pause" id="mua-auto-toggle" aria-label="暂停自动切换" aria-pressed="false"><svg aria-hidden="true"><use href="#mua-pause"/></svg></button></div></div>
+            <div class="mua-demo-footer"><div class="mua-metrics"><span id="mua-latency">142 MS</span><span id="mua-tokens">27 TOKENS</span><span id="mua-cost">COST $0.00081</span></div><div class="mua-demo-meta"><span data-en="DEMO DATA">演示数据</span><button type="button" class="mua-pause" id="mua-auto-toggle" aria-label="暂停自动切换" aria-pressed="false"><svg aria-hidden="true"><use href="#mua-pause"/></svg></button></div></div>
           </div>
         </div>
       </div>
@@ -106,12 +131,12 @@
     </div></section>
 
     <section class="mua-section" id="features" aria-labelledby="features-title"><div class="mua-container">
-      <div class="mua-section-head mua-reveal"><p class="mua-eyebrow" data-en="CORE FEATURES">核心能力</p><h2 class="mua-heading" id="features-title"><span data-en="Built for developers,">为开发者打造，</span><br><span data-en="ready for what comes next">为下一步准备</span></h2></div>
+      <div class="mua-section-head mua-reveal"><p class="mua-eyebrow" data-en="CORE FEATURES">核心能力</p><h2 class="mua-heading" id="features-title"><span data-en="From model selection">从模型选择</span><br><span data-en="to request routing">到请求调度</span></h2></div>
       <div class="mua-bento">
-        <article class="mua-feature mua-wide mua-reveal is-scale" data-delay="0"><div class="mua-feature-head"><span class="mua-num">01</span><h3 data-en="A consistent connection">统一连接</h3></div><p class="mua-feature-desc" data-en="One familiar interface for a broad ecosystem of models.">在熟悉的接口中，连接更广阔的模型生态。</p><div class="mua-models" aria-label="示例支持类型"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>DeepSeek</span><span>Qwen</span><span>Llama</span></div></article>
+        <article class="mua-feature mua-wide mua-reveal is-scale" data-delay="0"><div class="mua-feature-head"><span class="mua-num">01</span><h3 data-en="A consistent connection">统一连接</h3></div><p class="mua-feature-desc" data-en="One familiar interface for a broad ecosystem of models.">在熟悉的接口中，连接更广阔的模型生态。</p><div class="mua-models" role="group" aria-label="示例支持类型"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>DeepSeek</span><span>Qwen</span><span>Llama</span></div></article>
         <article class="mua-feature mua-reveal is-scale" data-delay="100"><div class="mua-feature-head"><span class="mua-num">02</span><h3 data-en="Clear boundaries">清晰权限</h3></div><p class="mua-feature-desc" data-en="Give each application a clearly defined space to work.">为每个应用设置清晰、可管理的访问边界。</p><div class="mua-security" aria-hidden="true"><div class="mua-shield"><svg><use href="#mua-shield"/></svg><span class="mua-check"><svg><use href="#mua-check"/></svg></span></div></div></article>
         <article class="mua-feature mua-reveal is-scale" data-delay="200"><div class="mua-feature-head"><span class="mua-num">03</span><h3 data-en="Thoughtful routing">有序调度</h3></div><p class="mua-feature-desc" data-en="Keep routing, limits, and cost signals close together.">让路由、用量与成本信息保持有序。</p><div class="mua-nodes"><div class="mua-node"><span>1</span><i aria-hidden="true"></i><span data-en="Load balancing">负载均衡</span></div><div class="mua-node"><span>2</span><i aria-hidden="true"></i><span data-en="Rate limits">速率控制</span></div><div class="mua-node"><span>3</span><i aria-hidden="true"></i><span data-en="Cost tracking">成本跟踪</span></div></div></article>
-        <article class="mua-feature mua-wide mua-reveal is-scale" data-delay="300"><div class="mua-feature-head"><span class="mua-num">04</span><h3 data-en="Developer friendly">开发者友好</h3></div><p class="mua-feature-desc" data-en="Keep familiar workflows across applications and tools.">让常用应用与工具沿用熟悉的工作流。</p><div class="mua-dev-visual"><div class="mua-avatar-stack" aria-label="API, SDK, CLI, Docs"><span>API</span><span>SDK</span><span>CLI</span><span>Docs</span></div><span class="mua-protocol-note"><svg aria-hidden="true"><use href="#mua-code"/></svg><span data-en="Multiple protocols">兼容多协议</span></span></div></article>
+        <article class="mua-feature mua-wide mua-reveal is-scale" data-delay="300"><div class="mua-feature-head"><span class="mua-num">04</span><h3 data-en="Developer friendly">开发者友好</h3></div><p class="mua-feature-desc" data-en="Keep familiar workflows across applications and tools.">让常用应用与工具沿用熟悉的工作流。</p><div class="mua-dev-visual"><div class="mua-avatar-stack"><span>API</span><span>SDK</span><span>CLI</span><span>Docs</span></div><span class="mua-protocol-note"><svg aria-hidden="true"><use href="#mua-code"/></svg><span data-en="Multiple protocols">兼容多协议</span></span></div></article>
       </div>
       <div class="mua-mini-grid">
         <article class="mua-mini mua-reveal" data-delay="0"><div class="mua-mini-icon" aria-hidden="true"><svg><use href="#mua-gauge"/></svg></div><h3 data-en="Performance">高性能</h3><p data-en="A clear place to inspect request performance.">在清晰的视图中查看请求表现。</p></article><article class="mua-mini mua-reveal" data-delay="100"><div class="mua-mini-icon" aria-hidden="true"><svg><use href="#mua-dollar"/></svg></div><h3 data-en="Transparent usage">透明用量</h3><p data-en="Keep usage and cost information easy to follow.">让用量与成本信息一目了然。</p></article><article class="mua-mini mua-reveal" data-delay="200"><div class="mua-mini-icon" aria-hidden="true"><svg><use href="#mua-users"/></svg></div><h3 data-en="Team workspace">团队协作</h3><p data-en="Organize applications and access as a team.">与团队一起管理应用和访问权限。</p></article><article class="mua-mini mua-reveal" data-delay="300"><div class="mua-mini-icon" aria-hidden="true"><svg><use href="#mua-heart"/></svg></div><h3 data-en="Room to grow">自由扩展</h3><p data-en="A flexible foundation for your own ideas.">为新的想法保留灵活的生长空间。</p></article>
@@ -125,17 +150,17 @@
       </div>
     </div></section>
 
-    <section class="mua-section mua-cta" aria-labelledby="cta-title"><div class="mua-glow" aria-hidden="true"></div><div class="mua-cta-inner mua-reveal is-scale"><h2 class="mua-heading" id="cta-title"><span data-en="Ready for your">准备好开启</span><br><span class="mua-gradient" data-en="next AI idea?">下一个 AI 想法了吗？</span></h2><p data-en="Start with a clear foundation. Make room for the work you want to build.">从清晰可靠的基础开始，为你想创造的事物留出空间。</p><div class="mua-actions"><a class="mua-btn mua-btn-primary" href="#demo"><span data-en="Explore the demo">体验面板</span><svg class="mua-arrow" aria-hidden="true"><use href="#mua-arrow"/></svg></a><button class="mua-btn mua-btn-outline" type="button" data-guide data-en="Read the guide">阅读指南</button></div></div></section>
+    <section class="mua-section mua-cta" aria-labelledby="cta-title"><div class="mua-glow" aria-hidden="true"></div><div class="mua-cta-inner mua-reveal is-scale"><h2 class="mua-heading" id="cta-title"><span data-en="Which format">你的应用</span><br><span class="mua-gradient" data-en="fits your app?">适合哪种协议？</span></h2><p data-en="Compare the input fields and see where each response stores its text.">对照输入字段，找出不同响应中存放文本的位置。</p><div class="mua-actions"><a class="mua-btn mua-btn-primary" href="#demo"><span data-en="Explore the demo">体验面板</span><svg class="mua-arrow" aria-hidden="true"><use href="#mua-arrow"/></svg></a><button class="mua-btn mua-btn-outline" type="button" data-guide data-en="Read the guide">阅读指南</button></div></div></section>
   </main>
   <footer class="mua-footer" id="footer"><div class="mua-container mua-footer-bar"><p>© <span data-year>2026</span> MyUi-A <span data-en="· Design sample">· 设计示例</span></p><p class="mua-footer-credit" data-en="Charcoal, soft light, and thoughtful details.">炭灰底色、柔和光晕与恰到好处的细节。</p></div></footer>
 
   <dialog class="mua-mobile-menu" id="mua-mobile-menu" aria-label="导航菜单">
     <div class="mua-mobile-top"><a class="mua-brand" href="#content"><svg class="mua-mark" aria-hidden="true"><use href="#mua-mark"/></svg><span>MyUi-A</span></a><div style="display:flex;gap:4px"><button class="mua-icon-btn" type="button" data-mobile-theme aria-label="切换深浅主题"><svg aria-hidden="true" data-theme-icon><use href="#mua-moon"/></svg></button><button class="mua-icon-btn" type="button" data-close-mobile aria-label="关闭导航菜单"><svg aria-hidden="true"><use href="#mua-close"/></svg></button></div></div>
-    <nav aria-label="移动导航"><a href="#features" style="--mua-order:0" data-en="Features">产品能力</a><a href="#demo" style="--mua-order:1" data-en="Protocol demo">示例面板</a><a href="#workflow" style="--mua-order:2" data-en="Workflow">工作流程</a><a href="#guide" data-guide style="--mua-order:3" data-en="Documentation">文档</a><a href="#footer" style="--mua-order:4" data-en="About">关于</a></nav><div class="mua-mobile-bottom"><a class="mua-btn mua-btn-primary" href="#demo" data-en="Get started">开始使用</a></div>
+    <nav aria-label="移动导航"><a href="#features" style="--mua-order:0" data-en="Features">产品能力</a><a href="#demo" style="--mua-order:1" data-en="Protocol demo">示例面板</a><a href="#workflow" style="--mua-order:2" data-en="Workflow">工作流程</a><a href="#guide" data-guide style="--mua-order:3" data-en="Documentation">文档</a><a href="#footer" style="--mua-order:4" data-en="About">关于</a></nav><div class="mua-mobile-bottom"><a class="mua-btn mua-btn-primary" href="#demo" data-en="Try it">查看示例</a></div>
   </dialog>
-  <dialog class="mua-guide" id="guide" aria-labelledby="guide-title"><div class="mua-guide-head"><h2 id="guide-title" data-en="A quick guide">快速指南</h2><button class="mua-icon-btn" type="button" data-close-guide aria-label="关闭指南"><svg aria-hidden="true"><use href="#mua-close"/></svg></button></div><p data-en="Use the four tabs to explore request and response formats. Try both display themes and the mobile navigation.">通过四个协议标签查看请求与响应格式，也可以体验深浅主题和移动端导航。</p><pre>POST /v1/chat/completions
+  <dialog class="mua-guide" id="guide" aria-labelledby="guide-title"><div class="mua-guide-head"><h2 id="guide-title" data-en="A quick guide">快速指南</h2><button class="mua-icon-btn" type="button" data-close-guide aria-label="关闭指南"><svg aria-hidden="true"><use href="#mua-close"/></svg></button></div><p data-en="Choose a protocol to stop automatic switching. Use the arrow keys to compare examples. The copy buttons copy only the displayed request or response.">选中协议可暂停轮播，用方向键对照不同示例。请求和响应右上角的复制按钮分别复制当前示例。</p><pre>POST /v1/chat/completions
 Authorization: Bearer sk-••••
-Content-Type: application/json</pre><p data-en="All examples are local. The demo does not send API requests or use a real key.">所有内容均为本地示例。面板不会发送 API 请求，也不会使用真实密钥。</p><div class="mua-actions"><button class="mua-btn mua-btn-primary" type="button" data-close-guide data-en="Got it">知道了</button></div></dialog>
+Content-Type: application/json</pre><p data-en="These local examples use relative paths and placeholder credentials. Adapt the host, headers and payload before use. The viewer sends no requests.">示例采用相对路径和占位密钥，使用前请按服务文档补全域名、请求头和参数。面板不会发送请求。</p><div class="mua-actions"><button class="mua-btn mua-btn-primary" type="button" data-close-guide data-en="Got it">知道了</button></div></dialog>
   <div class="mua-toast" id="mua-toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

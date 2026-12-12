@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>MyUi-A · 背景实验室</title>
+<style>
+  * { box-sizing:border-box }
+  body {
+    --paper:#101113; --panel:#191b1f; --ink:#f4f6fa; --muted:#a7afbd; --line:#31343b;
+    --accent:#8cbaff; --active:#25354d; --action:#2163d5;
+    margin:0; background:var(--paper); color:var(--ink); color-scheme:dark;
+    font:15px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  body[data-theme="light"] {
+    --paper:#f3f5f9; --panel:white; --ink:#172132; --muted:#516078; --line:#d9dfe9;
+    --accent:#1856bb; --active:#e5efff; color-scheme:light;
+  }
+  button, input, summary { cursor:pointer; font:inherit; color:inherit; margin:0 }
+  button { background:none; border:1px solid var(--line); border-radius:10px; padding:0 14px;
+    min-height:40px; display:inline-flex; align-items:center; justify-content:center; gap:8px }
+  button:hover { background:var(--active) }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+  h1, h2, p { margin:0 }
+  .row, header, .actions, .brand { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  header, main { width:min(1200px,92%); margin:auto }
+  header { padding:26px 0 }
+  .brand { justify-content:start; font-size:21px; font-weight:700; letter-spacing:-.04em; white-space:nowrap }
+  .brand svg { height:29px; width:29px; stroke:none }
+  h1 { font-size:15px; font-weight:500; padding-left:16px; border-left:1px solid var(--line); color:var(--muted); letter-spacing:0 }
+  .workspace { display:grid; grid-template-columns:minmax(0,1fr) 344px; gap:20px }
+  .stage, .panel, details { border:1px solid var(--line); border-radius:20px; overflow:hidden; min-width:0 }
+  .stage { display:flex; flex-direction:column; justify-content:space-between; padding:clamp(26px,4vw,58px); min-height:520px }
+  .stage .index, .stage .info { font:600 12px/1.6 ui-monospace,Consolas,monospace; letter-spacing:.08em; display:flex; gap:10px; align-items:center }
+  .index::before { content:""; width:26px; height:1px; background:currentColor }
+  .stage h2 { font-size:clamp(44px,5.4vw,80px); line-height:1.18; letter-spacing:-.05em; font-weight:700; margin:28px 0 auto }
+  .stage strong { background:linear-gradient(100deg,var(--from),var(--to)); color:transparent;
+    background-clip:text; -webkit-background-clip:text; font-weight:inherit }
+  .info { flex-wrap:wrap; margin-top:95px }
+  .info code { padding:4px 10px; border-radius:7px; background:var(--base); outline:1px solid var(--line); color:inherit }
+  .panel, details { background:var(--panel) }
+  .panel { padding:24px; display:grid; gap:15px; align-content:start }
+  .panel h2 { font-size:18px; letter-spacing:-.02em }
+  #reset { border:none; padding:0 5px; min-height:34px; font-size:14px; color:var(--muted) }
+  .modes { display:flex; padding:4px; gap:4px; border-radius:12px; background:var(--paper); border:1px solid var(--line) }
+  .modes button { flex:1; border:0; min-height:36px; color:var(--muted); padding:0 4px; font-size:14px; border-radius:8px }
+  button[aria-pressed="true"] { background:var(--active); color:var(--accent) }
+  fieldset { min-width:0; margin:0; border:0; padding:0 }
+  legend { padding:0; margin-bottom:10px; font-size:14px }
+  .swatches { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+  .swatches button { flex-direction:column; gap:6px; padding:8px 4px; font-size:12px }
+  .swatches button[aria-pressed="true"] { border-color:var(--accent) }
+  .swatches i { display:block; width:100%; height:16px; background:var(--sample); border-radius:5px }
+  .range, .switch { display:block; font-size:14px }
+  output { color:var(--accent); font:600 14px/1.45 ui-monospace,Consolas,monospace }
+  [type="range"] { width:100%; height:30px; display:block; accent-color:var(--accent) }
+  [type="checkbox"] { width:18px; height:18px; accent-color:var(--action) }
+  .switch { display:flex; align-items:center; gap:9px; cursor:pointer; min-height:30px }
+  .actions { gap:8px; border-top:1px solid var(--line); padding-top:20px }
+  .actions button { min-height:44px; font-size:14px; padding:0 10px }
+  #copy { color:white; border-color:transparent; background:var(--action); font-weight:600; flex:1 }
+  #copy:hover { background:#174eaf }
+  #feedback { color:var(--accent); font-size:13px; overflow-wrap:anywhere }
+  #feedback:empty { display:none }
+  details { margin:20px 0 36px; border-radius:14px }
+  summary { padding:17px 24px; font-size:14px; font-weight:600 }
+  summary:focus-visible { outline-offset:-4px }
+  details p { margin:0 24px 16px; font-size:14px; color:var(--muted) }
+  textarea { display:block; width:100%; border:none; border-top:1px solid var(--line); background:var(--paper);
+    color:var(--ink); padding:22px; font:13px/1.65 ui-monospace,Consolas,monospace; resize:vertical; white-space:pre }
+  textarea:focus-visible { outline-offset:-4px }
+  noscript { display:block; padding:12px; background:#fff0c9; color:#271600 }
+  @media (max-width:900px) {
+    .workspace { grid-template-columns:1fr; gap:14px }
+    .stage { min-height:330px; padding:28px }
+    .stage h2 { margin-top:16px; font-size:clamp(36px,7.6vw,58px) }
+    .info { margin-top:70px }
+    .panel { grid-template-columns:1fr 1fr; gap:16px 24px }
+    .panel .row:first-child, .panel .actions, #feedback { grid-column:1/-1 }
+    .modes { align-self:center }
+    header { padding:18px 0 }
+    details { margin-top:14px }
+  }
+  @media (max-width:600px) {
+    .panel { grid-template-columns:minmax(0,1fr); padding:18px; gap:12px }
+    .stage { min-height:270px; padding:20px }
+    .stage .index, .stage .info { font-size:10px }
+    .info { margin-top:64px }
+    .panel, .stage { border-radius:16px }
+    .brand { font-size:17px; gap:6px }
+    .brand svg { width:22px }
+    h1 { padding-left:8px; font-size:13px; white-space:normal }
+    #lang { font-size:13px; padding:0 10px; white-space:nowrap }
+    header { gap:6px; padding:12px 0 }
+  }
+  @media (max-width:900px) and (min-height:700px) {
+    .workspace .stage { position:sticky; top:0; align-self:start; z-index:1 }
+    .panel :is(input,button) { scroll-margin-top:360px }
+  }
+  @media (forced-colors:active) {
+    .stage strong { color:CanvasText }
+    button[aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-4px }
+  }
+</style>
+<noscript><style>.workspace,details,#lang { display:none }</style></noscript>
+<style id="recipe"></style>
+</head>
+<body data-theme="dark">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><defs><linearGradient id="mark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#56b9e9"/><stop offset="1" stop-color="#9562ef"/></linearGradient></defs><path fill="url(#mark)" d="M3 20V8l5-3 6 10 6-10 5 3v12l-5 3V13l-6 10-6-10v10z"/></svg>
+    MyUi-A <h1 data-en="Background Lab">背景实验室</h1>
+  </div>
+  <button type="button" id="lang" lang="en">English</button>
+</header>
+<main>
+  <noscript>请启用 JavaScript 生成和导出背景。Enable JavaScript to preview and export CSS.</noscript>
+  <div class="workspace">
+    <section class="stage mua-surface" aria-labelledby="headline">
+      <div class="index" lang="en">MYUI-A &nbsp; / &nbsp; LIVE PREVIEW</div>
+      <h2 id="headline"><span data-en="Soft light.">柔和的光，</span><br><strong data-en="Sharp type.">清晰的字。</strong></h2>
+      <div class="info" aria-hidden="true"><code id="base"></code><code id="size"></code></div>
+    </section>
+    <section class="panel" aria-labelledby="settings">
+      <div class="row">
+        <h2 id="settings" data-en="Background">背景设置</h2>
+        <button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.2 7"/></svg><span data-en="Reset">重置</span></button>
+      </div>
+      <div class="modes" role="group" aria-label="主题 / Theme">
+        <button type="button" data-mode="dark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a8.6 8.6 0 1 0 11 11Z"/></svg><span data-en="Dark">深色</span></button>
+        <button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span data-en="Light">浅色</span></button>
+      </div>
+      <fieldset>
+        <legend data-en="Palette">配色</legend>
+        <div class="swatches">
+          <button type="button" data-palette="0" aria-pressed="true"><i></i><span data-en="Glacier">冰川</span></button>
+          <button type="button" data-palette="1" aria-pressed="false"><i></i><span data-en="Lagoon">浅湾</span></button>
+          <button type="button" data-palette="2" aria-pressed="false"><i></i><span data-en="Sunset">日落</span></button>
+        </div>
+      </fieldset>
+      <div class="range">
+        <div class="row"><label for="glow" data-en="Glow opacity">光晕不透明度</label><output for="glow"></output></div>
+        <input type="range" id="glow" min="0" max="60" value="12">
+      </div>
+      <div class="range">
+        <div class="row"><label for="grid" data-en="Grid opacity">网格不透明度</label><output for="grid"></output></div>
+        <input type="range" id="grid" min="0" max="60" value="8">
+      </div>
+      <div class="range">
+        <div class="row"><label for="spacing" data-en="Grid spacing">网格间距</label><output for="spacing"></output></div>
+        <input type="range" id="spacing" min="16" max="112" step="4" value="64">
+      </div>
+      <label class="switch"><input type="checkbox" id="wave" checked><span data-en="Include SVG waves">加入 SVG 波纹</span></label>
+      <div class="actions">
+        <button type="button" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span data-en="Copy CSS">复制 CSS</span></button>
+        <button type="button" id="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-en="Download">下载</span></button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </section>
+  </div>
+  <details id="source">
+    <summary data-en="View CSS and usage">查看 CSS 与使用方法</summary>
+    <p data-en="Apply .mua-surface to an empty background layer or a section with both pseudo-elements free. Exports the current background only. Keep your own type and spacing.">把 .mua-surface 用在独立的空背景层，或两个伪元素均可用的区块上。只导出当前背景，保留你自己的文字、字号与留白。</p>
+    <textarea id="css" rows="12" readonly spellcheck="false" aria-label="CSS"></textarea>
+  </details>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const labels = all('[data-en]').map(node => [node, node.textContent]);
+  const palettes = [
+    { glow:['83 166 250','0 166 175','155 147 230'], ink:['#5bd8ff','#609bff','#c58bff'], day:['#00679c','#6240bb'] },
+    { glow:['29 186 158','25 173 208','102 193 126'], ink:['#81f7b5','#26d9c0','#50baff'], day:['#067044','#005b93'] },
+    { glow:['248 146 78','233 99 118','172 87 196'], ink:['#ffcf74','#ff8569','#f28ada'], day:['#a23a08','#9e1875'] },
+  ];
+  const defaults = dark => ({ palette:0, glow:dark ? 12 : 25, grid:8, spacing:64, wave:true });
+  const themes = { dark:defaults(true), light:defaults(false) };
+  let mode = 'dark';
+  let english = false;
+  const t = (zh, en) => english ? en : zh;
+
+  // Keep the optional illustration in the exported CSS. No external image request.
+  function waves(colors, dark) {
+    const [a,b,c] = colors;
+    const lines = Array.from({length:52}, (_,i) => {
+      const f = i / 51;
+      return `<path d="M-5 ${192 + i * 3} C250 ${92 + i * 8} 343 ${545 - i * 6} 630 ${212 - i * 2} S887 ${92 + Math.round(160 * Math.sin(Math.PI * f))} 1010 ${62 + i * 5}"/>`;
+    }).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" preserveAspectRatio="none"><defs><linearGradient id="w"><stop stop-color="${a}"/><stop offset=".52" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><g stroke="url(#w)" opacity="${dark ? .78 : .95}" fill="none" stroke-width="1.25">${lines}</g></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}") bottom / 100% 62% no-repeat`;
+  }
+
+  function buildCSS(state, dark) {
+    const {palette,glow,grid,spacing,wave} = state;
+    const {ink,glow:[a,b,c]} = palettes[palette];
+    const base = dark ? '#1e1e1e' : '#ffffff';
+    const border = dark ? '#ffffff1a' : '#e8e8e8';
+    return `/* MyUi-A · ${dark ? 'dark' : 'light'} · background only */
+.mua-surface {
+  --mua-glow-opacity: ${glow / 100};
+  --mua-grid-opacity: ${grid / 100};
+  --mua-grid-size: ${spacing}px;
+  position: relative;
+  isolation: isolate;
+  background: ${base}${wave ? ' ' + waves(ink, dark) : ''};
+}
+.mua-surface::before,
+.mua-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.mua-surface::before {
+  opacity: var(--mua-glow-opacity);
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgb(${a} / 80%), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 15%, rgb(${b} / 60%), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 40% 80%, rgb(${c} / 40%), transparent 70%);
+}
+.mua-surface::after {
+  opacity: var(--mua-grid-opacity);
+  background-image:
+    linear-gradient(to right, ${border} 1px, transparent 1px),
+    linear-gradient(to bottom, ${border} 1px, transparent 1px);
+  background-size: var(--mua-grid-size) var(--mua-grid-size);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 30%, black 20%, transparent);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 30%, black 20%, transparent);
+}
+`;
+  }
+
+  function render() {
+    const state = themes[mode];
+    const dark = mode === 'dark';
+    const palette = palettes[state.palette];
+    const page = document.body;
+    page.dataset.theme = mode;
+    page.style.setProperty('--base', dark ? '#1e1e1e' : '#ffffff');
+    page.style.setProperty('--from', dark ? palette.ink[0] : palette.day[0]);
+    page.style.setProperty('--to', dark ? palette.ink[2] : palette.day[1]);
+    $('base').textContent = dark ? '#1E1E1E' : '#FFFFFF';
+    $('size').textContent = state.spacing + ' PX';
+    all('[data-mode]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode)));
+    all('[data-palette]').forEach(btn => btn.setAttribute('aria-pressed', String(+btn.dataset.palette === state.palette)));
+    $('wave').checked = state.wave;
+    all('[type="range"]').forEach(input => {
+      input.value = state[input.id];
+      const value = input.value + (input.id === 'spacing' ? ' px' : '%');
+      input.setAttribute('aria-valuetext', value);
+      input.parentElement.querySelector('output').textContent = value;
+    });
+    $('feedback').textContent = '';
+    $('recipe').textContent = $('css').value = buildCSS(state, dark);
+  }
+
+  all('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    render();
+  }));
+  all('[data-palette]').forEach(btn => {
+    const i = Number(btn.dataset.palette);
+    btn.style.setProperty('--sample', `linear-gradient(105deg, ${palettes[i].ink.join(', ')})`);
+    btn.addEventListener('click', () => { themes[mode].palette = i; render(); });
+  });
+  all('input').forEach(input => input.addEventListener('input', () => {
+    themes[mode][input.id] = input.type === 'checkbox' ? input.checked : input.valueAsNumber;
+    render();
+  }));
+  $('lang').addEventListener('click', () => {
+    english = !english;
+    labels.forEach(([node,zh]) => { node.textContent = t(zh, node.dataset.en); });
+    document.documentElement.lang = t('zh-CN','en');
+    document.title = 'MyUi-A · ' + t('背景实验室','Background Lab');
+    $('lang').textContent = t('English','中文');
+    $('lang').lang = t('en','zh-CN');
+    $('feedback').textContent = '';
+  });
+  $('reset').addEventListener('click', () => {
+    themes[mode] = defaults(mode === 'dark');
+    render();
+    $('feedback').textContent = t('当前主题已重置。','Current theme reset.');
+  });
+  $('copy').addEventListener('click', async () => {
+    const css = $('css').value;
+    try {
+      await navigator.clipboard.writeText(css);
+      if ($('css').value === css) $('feedback').textContent = t('CSS 已复制。','CSS copied.');
+    } catch {
+      if ($('css').value !== css) return;
+      $('source').open = true;
+      $('css').focus();
+      $('css').select();
+      $('feedback').textContent = t('已选中 CSS，请手动复制。','CSS selected. Copy it manually.');
+    }
+  });
+  $('download').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([$('css').value], {type:'text/css;charset=utf-8'}));
+    link.download = `myui-a-${mode}.css`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
