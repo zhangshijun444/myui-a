@@ -1,76 +1,62 @@
 # MyUi-A
 
-一套可直接用于 Codex 的网页设计技能（Skill），以及无需构建的 HTML / CSS / JavaScript 首页示例。
+[English](README.en.md) · [版本与下载](https://github.com/zhangshijun444/myui-a/releases/latest) · [MIT 许可证](LICENSE)
 
-以炭灰底色、克制的蓝青紫光晕、极淡遮罩网格、渐变标题与悬浮导航，构建清晰、精致的科技产品界面。支持深浅主题、手机布局、键盘操作与减少动态效果。
+给 Codex 的网页设计技能。可以从一层炭灰底纹开始，也可以做完整的响应式首页。已有项目继续使用自己的框架、文案、组件和业务逻辑。
 
-**开源许可证：[MIT](LICENSE)**。可以使用、修改、分发和商用；分发时保留许可证及版权声明。
+**v1.0.0 · 2026-12-12**　新增单文件背景实验室、局部接入指南和浏览器回归测试。首页示例支持手机切换语言、复制请求与响应，修复了手动阅读时轮播抢走内容的问题。
 
-## 包含什么
-
-- **设计规范**：首屏、导航、演示面板、拼接功能卡、流程与页脚的比例、状态和动效。
-- **背景配方**：炭灰 `#1e1e1e`、三层径向光晕、64px 网格、椭圆遮罩和明暗主题变量。
-- **完整示例**：协议标签切换、中英切换、主题菜单、通知、手机导航及本地文档弹层。
-- **技能入口**：`SKILL.md` 与 `agents/openai.yaml`，可随现有项目使用；不要求更换框架。
-
-示例使用原生网页技术，无构建步骤、第三方运行时依赖或远程字体。协议请求、响应与指标均为本地演示数据。
-
-## 安装到 Codex
-
-在已安装 Git 的 PowerShell 中执行：
-
-```powershell
-$skillRoot = if ($env:CODEX_HOME) {
-    Join-Path $env:CODEX_HOME "skills"
-} else {
-    Join-Path $env:USERPROFILE ".codex\skills"
-}
-New-Item -ItemType Directory -Force -Path $skillRoot | Out-Null
-git clone https://github.com/zhangshijun444/myui-a.git (Join-Path $skillRoot "myui-a")
-```
-
-也可以通过 GitHub 的 **Code → Download ZIP** 下载，解压后把仓库文件夹命名为 `myui-a`，放入同一技能目录。已有同名技能时先保留备份，再决定是否替换。
-
-重新打开 Codex 或新建聊天，使技能被发现，然后输入：
-
-```text
-使用 $myui-a 为我的产品设计首页，保留深色底纹、蓝青光晕、
-渐变标题、悬浮导航和交互面板，使用当前项目的技术栈。
-```
+[![背景实验室实图。左侧为炭灰底和蓝紫波纹，右侧可切换主题、配色，调整光晕和网格，导出 CSS。](assets/lab-preview.png)](https://github.com/zhangshijun444/myui-a/releases/latest)
 
 ## 预览示例
 
-直接在浏览器打开 [assets/starter.html](assets/starter.html)，并保持同目录的 `myui-a.css` 和 `starter.js` 一起存在。也可以使用现有项目的静态开发服务器。
+| 想做什么 | 打开哪个文件 | 试一下 |
+| --- | --- | --- |
+| 调一个背景 | [下载单文件 lab.html](https://github.com/zhangshijun444/myui-a/releases/latest/download/lab.html) | 双击打开，改配色、光晕、网格强度和间距，再复制或下载 CSS。关闭波纹，选「冰川」回到首页底纹。 |
+| 看完整首页 | [下载源代码 ZIP](https://github.com/zhangshijun444/myui-a/archive/refs/heads/main.zip) | 解压后打开 `assets/starter.html`，同目录保留 `myui-a.css` 和 `starter.js`。选中 Chat，按 → 切换到 Responses，试着复制请求。 |
+| 改已有页面 | [局部接入指南](references/integration.md) | 把背景放进一个独立装饰层，保留原有表单、路由和点击区域。 |
 
-采用 React、Vue 或 Tailwind 时，可迁移设计变量与组件关系；示例中的品牌、文案、链接和业务行为应按实际产品改写。
+两个示例都支持中英文、深浅主题和离线使用，无需构建、远程字体、API 密钥或后端。实验室分别保留本次打开期间的明暗设置，导出当前背景。首页中的请求、响应和指标是本地演示数据。
 
-## 文件导航
+## 安装到 Codex
 
-```text
-myui-a/
-├── SKILL.md
-├── agents/openai.yaml
-├── assets/
-│   ├── myui-a.css
-│   ├── starter.html
-│   └── starter.js
-├── references/
-│   ├── design-system.md
-│   ├── background-and-color.md
-│   └── source-observations.md
-├── LICENSE
-└── NOTICE.md
+只安装一次。可下载 [myui-a.zip 技能包](https://github.com/zhangshijun444/myui-a/releases/latest/download/myui-a.zip)，把解压得到的 `myui-a` 文件夹放入用户目录的 `.agents/skills/`，确保入口为 `.agents/skills/myui-a/SKILL.md`。只在一个项目使用时，改放到该仓库的 `.agents/skills/`。[Codex 技能目录说明](https://developers.openai.com/codex/skills/)
+
+也可以用 Git 安装，便于之后更新。以下命令适用于 PowerShell、macOS 和 Linux 的常用终端。
+
+```sh
+git clone https://github.com/zhangshijun444/myui-a.git "$HOME/.agents/skills/myui-a"
 ```
 
-- [技能使用说明](SKILL.md)
-- [完整设计规范](references/design-system.md)
-- [背景与配色配方](references/background-and-color.md)
-- [参考来源及观察范围](references/source-observations.md)
+已有旧版时，优先在原目录更新，避免重复安装。通过 Git 安装且工作区干净时可执行 `git -C "$HOME/.agents/skills/myui-a" pull --ff-only`。手动安装的版本请先备份本地改动。技能未出现时重启 Codex。
 
-## 参考来源与贡献
+## 试用提示词
 
-视觉研究参考了 [7maooAPI 的公开首页](https://api.7maoo.com/)，基准记录日期为 2026-10-18。仓库提供重新编写、去品牌化的实现和设计说明，与参考网站无隶属或背书关系。
+**只改首屏背景**
 
-第三方网站截图、商标、原站脚本、账户信息与公告未随仓库发布；详见 [NOTICE.md](NOTICE.md)。
+```text
+用 $myui-a 只改当前首屏的背景。保留原有文案、按钮、路由和布局。
+使用炭灰底、12% 光晕和 64px 遮罩网格，不要波纹。检查手机上的点击和折行。
+```
 
-欢迎通过 [Issues](https://github.com/zhangshijun444/myui-a/issues) 反馈问题，或提交 Pull Request（合并请求）。提交改动时请说明目的与验证方式；提交给本项目的贡献按同一 MIT 许可证提供。
+**改已有工具**
+
+```text
+用 $myui-a 改造订单查询页。沿用现有组件、查询和重试逻辑。
+检查长单号、空结果与错误提示，确认 390px 下可以用键盘完成查询。
+```
+
+**新建首页**
+
+```text
+使用 $myui-a 为我的开发工具设计响应式首页。用项目真实的输入与结果做演示，
+支持深浅主题和减少动态效果。检查 390px、1280px 以及布局切换处。
+```
+
+## 设计与维护
+
+- [技能入口](SKILL.md) · [首页设计规范](references/design-system.md) · [背景与配色配方](references/background-and-color.md)
+- [浏览器回归测试](tests/README.md)覆盖布局、主题、键盘、轮播、剪贴板回退及导出样式独立使用。只有开发测试需要 Playwright。
+- 欢迎提交 [Issue（问题反馈）](https://github.com/zhangshijun444/myui-a/issues)，请附浏览器、视口宽度、复现步骤和预期效果。提交合并请求时说明改动与测试结果。
+
+视觉研究参考了 [7maooAPI 公开首页](https://api.7maoo.com/) 2026-10-18 的未登录状态。实现与预览图均出自本项目，不包含原站截图、脚本或品牌素材。双方无隶属或背书关系。详见[观察记录](references/source-observations.md)和[来源说明](NOTICE.md)。使用、修改或分发请保留 [MIT 许可及版权声明](LICENSE)。
