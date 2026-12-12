@@ -1,5 +1,7 @@
 # MyUi-A
 
+[![Browser tests](https://github.com/zhangshijun444/myui-a/actions/workflows/browser.yml/badge.svg?branch=main)](https://github.com/zhangshijun444/myui-a/actions/workflows/browser.yml)
+
 [中文](README.md) · [Releases](https://github.com/zhangshijun444/myui-a/releases/latest) · [MIT](LICENSE)
 
 A Codex skill for responsive product pages and focused UI changes. Keep your framework, content and business logic. Use the charcoal background, soft radial gradients and masked grid on a single section or build a full landing page.

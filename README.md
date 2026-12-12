@@ -1,5 +1,7 @@
 # MyUi-A
 
+[![浏览器回归测试](https://github.com/zhangshijun444/myui-a/actions/workflows/browser.yml/badge.svg?branch=main)](https://github.com/zhangshijun444/myui-a/actions/workflows/browser.yml)
+
 [English](README.en.md) · [版本与下载](https://github.com/zhangshijun444/myui-a/releases/latest) · [MIT 许可证](LICENSE)
 
 给 Codex 的网页设计技能。可以从一层炭灰底纹开始，也可以做完整的响应式首页。已有项目继续使用自己的框架、文案、组件和业务逻辑。
