@@ -1,4 +1,4 @@
 interface:
   display_name: "MyUi-A"
-  short_description: "复用蓝青光晕、细网格深色底纹及完整首页组件，打造克制精致的科技产品界面"
-  default_prompt: "使用 $myui-a 为我的产品设计首页，保留深色底纹、蓝青光晕、渐变标题、悬浮导航和交互面板。"
+  short_description: "为产品首页与现有工具局部接入炭灰底纹、柔和光晕和响应式交互"
+  default_prompt: "使用 $myui-a 改造当前产品首屏，沿用原有内容和操作，检查手机与桌面上的明暗主题和键盘交互。"
