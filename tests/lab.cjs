@@ -101,4 +101,4 @@ async function main() {
     await browser.close();
   }
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().then(() => require('./studio.cjs')()).catch(error => { console.error(error); process.exitCode = 1; });
