@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>MyUi-A · 主题工作台</title>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body {
+  margin:0; background:#0e1016; color:#f5f7ff; --muted:#a3afc3; --line:#2a303e;
+  font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+button,input,textarea { color:inherit; font:inherit; margin:0; min-width:0 }
+button { display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer;
+  background:transparent; border:1px solid var(--line); border-radius:9px; padding:6px 13px; min-height:38px }
+button:hover { background:#252c3a }
+button:active { transform:translateY(1px) }
+button[aria-disabled=true] { cursor:wait }
+:focus-visible { outline:3px solid #97bcff; outline-offset:3px }
+svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3,strong,b { font-weight:600 }
+h1 { font-size:clamp(23px,2.8vw,34px); letter-spacing:-.035em }
+h2 { font-size:18px }
+main,header { width:min(1200px,93%); margin:auto }
+header,.flex,.between,.bar,.item,.code { display:flex; align-items:center; gap:12px }
+header,.between,.bar,.code { justify-content:space-between }
+header { padding:19px 0; border-bottom:1px solid var(--line) }
+#brand { font-size:20px; font-weight:650; letter-spacing:-.035em; gap:9px }
+#brand svg { width:32px;height:32px }
+small,.muted,.caption { color:var(--muted); font-size:13px }
+#offline::before { content:""; display:inline-block; width:7px; height:7px; background:#76e1c9; border-radius:50%; margin-right:7px }
+.intro { padding:26px 0 22px; flex-wrap:wrap }
+.intro p { color:var(--muted); margin-top:3px }
+.layout { display:grid; grid-template-columns:310px minmax(0,1fr); gap:20px; padding-bottom:32px }
+.card { min-width:0; border:1px solid var(--line); border-radius:18px; background:#161922 }
+aside { padding:21px; align-self:start }
+.row { margin-top:21px }
+#reset { color:#a9c6ff; border:0; padding:4px; font-size:13px }
+.chips { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:4px; border-radius:11px; padding:4px; background:#0d1016 }
+.chips button { min-height:34px; padding:5px 10px; border:0; border-radius:8px; color:#adb8cb; font-size:14px }
+.chips button[aria-pressed=true] { color:white; background:#313849; box-shadow:0 1px 4px #0004 }
+#swatches { margin:10px 0 12px; display:flex; justify-content:space-between; gap:5px }
+#swatches button { border:3px solid #161922; outline:1px solid #414956; padding:0; background:var(--swatch);
+  height:37px; min-height:0; width:37px; border-radius:50%; color:var(--check) }
+#swatches button[aria-pressed=true] { outline:2px solid #eef4ff }
+#swatches button:focus-visible { box-shadow:0 0 0 5px #91baff }
+#swatches button[aria-pressed=false] svg { visibility:hidden }
+.field { background:#10121a; border:1px solid #414958; border-radius:10px; padding:5px 9px; display:flex; gap:9px; align-items:center }
+#hex { width:100%; text-transform:uppercase; background:none; border:0; padding:5px; font:16px Consolas,monospace }
+#hex[aria-invalid=true],#warning { color:#ffb6b3 }
+#pick { background:none; width:35px; height:31px; border:0; padding:0; cursor:pointer }
+#scoreboard { margin-top:10px; color:var(--muted); font-size:13px; gap:6px; flex-wrap:wrap }
+#score { color:#86e7ca; font:600 15px Consolas,monospace }
+#sample { width:34px; height:27px; border-radius:6px; display:grid; place-items:center; font-size:15px }
+input[type=range] { width:100%; margin-top:7px; accent-color:#9cb9ff }
+.actions { border-top:1px solid var(--line); padding-top:19px; margin-top:17px; display:grid; gap:10px }
+.actions .flex { gap:8px }
+.actions .flex button { flex:1; font-size:14px; padding:7px 2px }
+#download { background:#edf3ff; color:#12192a; min-height:44px; font-weight:600 }
+#download:hover { background:#c1d5ff }
+#report { font-size:13px; color:#b6cbff; overflow-wrap:anywhere; margin-top:9px }
+#report:empty { display:none }
+#css { width:100%; background:#10121a; border-radius:8px; padding:10px; font:13px/1.5 Consolas,monospace }
+.bar { padding:13px 17px; flex-wrap:wrap; border-bottom:1px solid var(--line) }
+#states { display:flex; flex-wrap:wrap; gap:5px }
+#states button { border:0; font-size:14px; min-height:36px; padding:6px 11px; color:#aeb9cc }
+#states [aria-pressed=true] { background:#293958; color:#c3d8ff }
+.stage { padding:clamp(12px,2.5vw,36px); border-radius:0 0 18px 18px;
+  background:radial-gradient(ellipse at 65% 0,#343d78aa,transparent 64%),radial-gradient(ellipse at 0 80%,#19494c80,transparent 65%),
+    radial-gradient(#65708e45 .9px,transparent 1px) 0 0/15px 15px,#10141e }
+#shell { container-type:inline-size; width:100%; margin:auto }
+#shell.narrow { max-width:390px }
+#app { min-width:0; background:var(--mua-bg); color:var(--mua-ink); padding:24px;
+  border-radius:max(8px,var(--mua-radius)); border:1px solid var(--mua-line); box-shadow:0 20px 44px #06081647; overflow-wrap:anywhere }
+#app :focus-visible { outline-color:var(--mua-ink) }
+#app button { background:var(--mua-brand); color:var(--mua-on-brand); border:1px solid var(--mua-ink); border-radius:var(--mua-radius); font-weight:600; font-size:14px }
+#app button:hover { box-shadow:0 0 0 2px var(--mua-bg),0 0 0 3px var(--mua-ink) }
+#app h2 { font-size:22px; letter-spacing:-.025em }
+#app .sub { color:var(--mua-sub); font-size:13px }
+.summary { position:relative; padding:15px 19px; margin-top:17px; background:var(--mua-panel); border:1px solid var(--mua-line); border-radius:var(--mua-radius); overflow:hidden }
+.number { font-size:34px; letter-spacing:-.04em; line-height:1.26; font-variant-numeric:tabular-nums }
+#plot { position:absolute; right:2%; bottom:4%; width:65%; height:86%; stroke:none; color:var(--mua-plot) }
+.search { margin-top:16px; display:flex; gap:9px; align-items:center; padding:3px 12px; background:var(--mua-panel); color:var(--mua-sub);
+  border-radius:var(--mua-radius); border:1px solid var(--mua-sub) }
+.search:focus-within { outline:2px solid var(--mua-ink); outline-offset:2px }
+#query { width:100%; color:var(--mua-ink); background:none; border:0; padding:6px 0; outline:none; font-size:16px }
+#query::placeholder { color:var(--mua-sub); opacity:1 }
+kbd { font:13px Consolas,monospace; padding:2px 5px; border:1px solid var(--mua-line); border-radius:5px }
+#results { min-height:204px; margin-top:8px; display:grid; align-content:center }
+.item { padding:14px 0 }
+.item+.item { border-top:1px solid var(--mua-line) }
+.tile { display:grid; place-items:center; flex:none; width:37px; height:37px; background:var(--mua-panel); border:1px solid var(--mua-line); border-radius:var(--mua-radius) }
+.tile svg { width:22px; height:22px }
+.desc { flex:1; min-width:0 }
+.desc div { font:13px/1.55 Consolas,monospace; color:var(--mua-sub) }
+.badge { display:inline-flex; color:var(--mua-ink); align-items:center; gap:6px; font-size:13px }
+.badge svg { color:var(--mua-good) }
+.badge.pending svg { color:var(--mua-sub) }
+.center { display:grid; justify-items:center; text-align:center; gap:7px; padding:16px }
+.center>svg { width:29px; height:29px; color:var(--mua-sub); margin-bottom:4px }
+.center button { margin-top:7px }
+.code { font-size:13px; gap:8px; margin-top:12px; color:#bec9dc; flex-wrap:wrap }
+.code span:first-child { display:flex; align-items:center; gap:6px }
+@container (max-width:490px) {
+  #app { padding:17px }
+  #app h2 { font-size:18px }
+  #plot { width:53% }
+  .summary { padding:13px }
+  .number { font-size:29px }
+  .tile,kbd { display:none }
+  .item { gap:8px }
+}
+@container (max-width:335px) {
+  #app { padding:12px }
+  #app .between { flex-wrap:wrap; gap:7px }
+  .item { display:grid; gap:4px }
+  #plot { width:43% }
+}
+@media(max-width:1020px) {
+  .layout { grid-template-columns:275px minmax(0,1fr); gap:14px }
+  aside { padding:16px }
+  .stage { padding:16px }
+  #states button { padding:4px 7px }
+}
+.jump { display:none; color:#b6cbff; text-underline-offset:4px }
+#preview,#settings { scroll-margin:12px }
+button:disabled { opacity:.55; cursor:default }
+@media(max-width:830px) {
+  .jump { display:inline-block; font-size:14px; padding:8px 0 }
+  .intro { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px }
+  .intro p { order:2; flex-basis:100% }
+  .layout { grid-template-columns:minmax(0,1fr) }
+  aside { display:grid; grid-template-columns:1fr 1fr; gap:15px 22px }
+  aside>* { min-width:0 }
+  aside>.between:first-child,#report,#css { grid-column:1/-1 }
+  .row,.actions { margin:0 }
+  .actions { padding:0; border:0 }
+  #colors { grid-row:2/4; grid-column:2 }
+  .intro { padding:18px 0 }
+  .bar { gap:6px; padding:10px }
+}
+@media(max-width:610px) {
+  #offline,.intro p { display:none }
+  header { padding:12px 0 }
+  aside { display:block; padding:15px }
+  .row,.actions { margin-top:12px }
+  .stage { padding:10px }
+  #swatches button { width:34px; height:34px }
+  #sample { width:30px }
+  #states { gap:2px }
+  #states button { font-size:13px; padding:5px 6px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .spin { animation:spin 1.3s linear infinite }
+  @keyframes spin { to { transform:rotate(360deg) } }
+}
+</style>
+<style id="live"></style>
+</head>
+<body>
+<header>
+  <div class="flex" id="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <defs><linearGradient id="mark" x2="1" y2="1"><stop stop-color="#62ebec"/><stop offset=".54" stop-color="#839fff"/><stop offset="1" stop-color="#c094ff"/></linearGradient></defs>
+      <path stroke="url(#mark)" stroke-width="5" d="M3 24 10 8l6 14 6-14 7 16"/>
+    </svg>MyUi-A
+  </div>
+  <div class="flex"><span class="muted" id="offline" data-i="offline"></span><button id="lang">English</button></div>
+</header>
+<main>
+  <div class="intro">
+    <h1 data-i="title">主题工作台</h1>
+    <a class="jump" href="#preview" data-i="jump"></a>
+    <p data-i="intro"></p>
+  </div>
+  <noscript>请启用 JavaScript 预览和导出主题。 Enable JavaScript to preview and export themes.</noscript>
+  <div class="layout">
+    <aside class="card" id="settings" tabindex="-1">
+      <div class="between"><h2 data-i="settings"></h2><button id="reset" data-icon="undo" data-i="reset"></button></div>
+      <div class="chips row" id="modes" role="group" data-label="mode">
+        <button data-mode="dark" data-icon="moon" data-i="dark"></button>
+        <button data-mode="light" data-icon="sun" data-i="light"></button>
+      </div>
+      <div class="row" id="colors">
+        <div class="between"><label for="hex" data-i="brand"></label><small id="name"></small></div>
+        <div id="swatches" role="group" data-label="brand"></div>
+        <div class="field">
+          <input id="pick" type="color" data-label="picker">
+          <input id="hex" maxlength="7" spellcheck="false" autocomplete="off" aria-describedby="warning">
+        </div>
+        <small id="warning" role="alert"></small>
+        <div id="scoreboard" class="between">
+          <div class="flex"><b id="sample">Aa</b><span data-i="contrast"></span></div>
+          <output id="score" for="hex pick"></output>
+        </div>
+      </div>
+      <div class="row">
+        <div class="between"><label for="radius" data-i="radius"></label><output for="radius" id="px"></output></div>
+        <input id="radius" type="range" min="0" max="24" step="1" value="12">
+      </div>
+      <div class="actions">
+        <button id="download" data-icon="download" data-i="download"></button>
+        <div class="flex"><button id="copy" data-icon="copy" data-i="copy"></button><button id="view" data-icon="code" data-i="view" aria-expanded="false" aria-controls="css"></button></div>
+        <div class="flex"><button id="save" data-i="save"></button><button id="load" data-i="load"></button></div>
+        <input type="file" id="file" accept=".json,application/json" hidden>
+        <span class="caption" data-i="scope"></span>
+      </div>
+      <p role="status" id="report"></p>
+      <textarea id="css" readonly hidden rows="8" data-label="view" spellcheck="false"></textarea>
+    </aside>
+    <section class="card" id="preview" tabindex="-1" data-label="preview">
+      <div class="bar">
+        <div role="group" data-label="cases" id="states">
+          <button data-case="ready" data-i="ready"></button>
+          <button data-case="loading" data-i="loading"></button>
+          <button data-case="empty" data-i="empty"></button>
+          <button data-case="error" data-i="error"></button>
+        </div>
+        <div class="chips" role="group" data-label="width">
+          <button id="wide" data-icon="screen" data-i="wide" aria-pressed="true"></button>
+          <button id="phone" data-icon="phone" aria-pressed="false">390 px</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div id="shell">
+          <section class="mua-console" id="app" data-theme="dark">
+            <div class="between">
+              <div><h2 data-i="builds"></h2><p class="sub" data-i="demo"></p></div>
+              <button id="refresh" data-icon="refresh" data-i="refresh"></button>
+            </div>
+            <div class="summary">
+              <div class="sub" data-i="week"></div><strong class="number">128</strong>
+              <svg id="plot" role="img" data-label="trend" viewBox="0 0 480 96" preserveAspectRatio="none">
+                <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".45"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 19h480M0 48h480M0 77h480" stroke="var(--mua-sub)" opacity=".28" stroke-dasharray="3 6"/>
+                <path id="area" fill="url(#wash)"/>
+                <path id="line" fill="none" stroke="currentColor" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+              </svg>
+            </div>
+            <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input id="query" type="search" autocomplete="off" maxlength="120" data-label="search" aria-controls="results">
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <div id="results"></div>
+          </section>
+        </div>
+        <div class="code"><span role="status" id="count"></span><a class="jump" href="#settings" data-i="back"></a><span id="size"></span></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const icons = {
+  moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  screen:'M2 4h20v13H2zM12 17v4m-4 0h8', phone:'M6 2h12v20H6zM11 18h2',
+  check:'M5 12l5 5L20 7', undo:'M4 5v6h6M4 11a8 8 0 1 1 2 7',
+  refresh:'M4 4v6h6M20 20v-6h-6M4 10a8 8 0 0 1 15-2M20 14a8 8 0 0 1-15 2',
+  code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  copy:'M8 8h13v13H8zM16 5V3H3v13h2', download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',
+  success:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7.5 12l3 3 6-6',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+  empty:'M3 12l4-8h10l4 8v8H3zM3 12h6l1 3h4l1-3h6',
+  error:'M12 3 2 20h20ZM12 9v4m0 3v.1', loading:'M12 3a9 9 0 1 1-9 9',
+  atlas:'m2 19 7-14 4 8 3-5 6 11ZM8 19l5-6',
+  lumen:'m12 2 10 10-10 10L2 12zM6 8l10 10M8 6l10 10',
+  relay:'M2 8h15l-5-5M22 16H7l5 5'
+};
+function icon(key) {
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" class="${key==='loading'?'spin':''}"><path d="${icons[key]}"/></svg>`;
+}
+const words = {
+  jump:['跳到预览 ↓','Preview ↓'], back:['返回设置 ↑','Settings ↑'],
+  title:['主题工作台','Theme Studio'], offline:['离线运行','Offline'],
+  intro:['在同一个工具面板里试用明暗配色，检查加载、空结果和失败重试。','Test both themes on a working panel. Search, simulate a failure and retry.'],
+  settings:['主题设置','Theme settings'], mode:['切换主题','Theme'], reset:['重置全部','Reset all'], dark:['深色','Dark'], light:['浅色','Light'],
+  brand:['按钮主色','Button color'], picker:['打开取色器','Pick a color'], custom:['自定义','Custom'],
+  contrast:['按钮文字对比度','Label contrast'], radius:['控件圆角','Corner radius'],
+  invalid:['请输入 6 位十六进制颜色，如 #2563EB。','Use a six-digit hex color like #2563EB.'],
+  download:['下载明暗主题 CSS','Download both themes'], copy:['复制 CSS','Copy CSS'], view:['查看 CSS','View CSS'], hide:['收起 CSS','Hide CSS'],
+  save:['保存 JSON','Save JSON'], load:['导入 JSON','Load JSON'],
+  scope:['两套主题独立调节。导出仅包含 .mua-console 下的变量。','Edit each theme separately. CSS variables are scoped to .mua-console.'],
+  copied:['已复制两套主题。','Both themes copied.'], fallback:['已选中 CSS，请手动复制。','CSS selected. Copy manually.'],
+  imported:['已载入两套主题。','Both themes loaded.'], failed:['无法导入。请选择工作台导出的 JSON 文件。','Invalid file. Choose a JSON export from Theme Studio.'],
+  preview:['交互预览','Interactive preview'], cases:['模拟列表状态','Simulate list state'], width:['预览宽度','Preview width'],
+  ready:['列表','List'], loading:['加载中','Loading'], empty:['空结果','Empty'], error:['失败','Error'], wide:['自适应','Fit'],
+  builds:['构建记录','Build history'], demo:['本地示例数据','Local sample data'], refresh:['刷新','Refresh'],
+  week:['近七天构建','7-day builds'], trend:['七天内每天构建 9、16、12、23、15、22、31 次','Daily builds over seven days: 9, 16, 12, 23, 15, 22, 31'],
+  search:['搜索项目或分支','Search project or branch'], complete:['已完成','Passed'], pending:['排队中','Queued'],
+  noMatch:['没有匹配的构建','No matching builds'], clear:['清空搜索','Clear search'], hint:['换一个项目名或分支试试。','Try another project or branch.'],
+  down:['构建记录加载失败','Could not load builds'], retry:['重试','Retry'], kept:['模拟连接中断，已保留搜索条件。','Simulated disconnect. Your search is saved.'],
+  wait:['正在加载构建记录…','Loading builds…'], resume:['显示结果','Show results'], rows:['条结果','results'], one:['条结果','result']
+};
+let language = 0;
+const t = key => words[key][language];
+const presets = [
+  ['#85ABFF','蓝莓','Blueberry'], ['#52D4BE','薄荷','Mint'], ['#FFBE65','蜂蜜','Honey'],
+  ['#FF867E','珊瑚','Coral'], ['#AD93FF','紫藤','Wisteria'], ['#2741BD','靛蓝','Indigo']
+];
+const defaults = () => ({version:1,dark:{brand:'#85ABFF',radius:12},light:{brand:'#2741BD',radius:12}});
+const base = {
+  dark:{bg:'#171A21',panel:'#20252F',ink:'#F4F6FD',sub:'#AAB5C8',line:'#333B4B',good:'#61DCC0'},
+  light:{bg:'#FFFFFF',panel:'#F4F6FB',ink:'#162033',sub:'#4A5C76',line:'#D8E0EB',good:'#00685A'}
+};
+let pair = defaults(), mode = 'dark';
+function luminance(hex) {
+  const [r,g,b] = hex.slice(1).match(/../g).map(c => {
+    const x = parseInt(c,16)/255;
+    return x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4;
+  });
+  return .2126*r + .7152*g + .0722*b;
+}
+function contrast(hex) {
+  const y = luminance(hex);
+  const black = (y+.05)/.05, white = 1.05/(y+.05);
+  return {ink:black >= white ? '#000000':'#FFFFFF', ratio:Math.max(black,white)};
+}
+function stylesheet() {
+  return ['dark','light'].map(key => {
+    const {brand,radius} = pair[key];
+    const a = luminance(brand)+.05, b = luminance(base[key].panel)+.05;
+    const plot = Math.max(a/b,b/a)>=3 ? brand : base[key].ink;
+    const tokens = {...base[key],brand,'on-brand':contrast(brand).ink,plot,radius:radius+'px'};
+    const selector = key==='dark' ? '.mua-console' : '.mua-console[data-theme="light"]';
+    return selector+' {\n'+Object.entries(tokens).map(([k,v]) => `  --mua-${k}: ${v};`).join('\n')+'\n}';
+  }).join('\n\n')+'\n';
+}
+function applyTheme() {
+  const {brand,radius} = pair[mode], {ink,ratio} = contrast(brand);
+  $('report').textContent = '';
+  $('app').dataset.theme = mode;
+  $('app').style.colorScheme = mode;
+  $('live').textContent = $('css').value = stylesheet();
+  $('pick').value = brand;
+  $('hex').value = brand;
+  $('hex').setAttribute('aria-invalid','false');
+  $('warning').textContent = '';
+  for (const id of ['download','copy','save','view']) $(id).disabled = false;
+  $('radius').value = radius;
+  $('px').textContent = radius+' px';
+  $('score').textContent = ratio.toFixed(2)+' : 1';
+  $('sample').style.cssText = `background:${brand};color:${ink}`;
+  $('name').textContent = presets.find(p => p[0]===brand)?.[1+language] || t('custom');
+  for (const b of $('swatches').children) b.setAttribute('aria-pressed',b.value===brand);
+  for (const b of $('modes').children) b.setAttribute('aria-pressed',b.dataset.mode===mode);
+}
+function setBrand(value) {
+  pair[mode].brand = value.toUpperCase();
+  applyTheme();
+}
+for (const b of $('modes').children) b.onclick = () => { mode = b.dataset.mode; applyTheme(); };
+for (const [color] of presets) {
+  const b = document.createElement('button');
+  b.style.setProperty('--swatch',color);
+  b.style.setProperty('--check',contrast(color).ink);
+  b.innerHTML = icon('check');
+  b.value = color;
+  b.onclick = () => setBrand(color);
+  $('swatches').append(b);
+}
+$('radius').oninput = e => { pair[mode].radius = Number(e.target.value); applyTheme(); };
+$('pick').oninput = e => setBrand(e.target.value);
+const validHex = value => typeof value==='string' && /^#[0-9a-f]{6}$/i.test(value);
+$('hex').oninput = e => {
+  const v = e.target.value.replace(/^#?/,'#');
+  if (validHex(v)) setBrand(v);
+  else {
+    $('hex').setAttribute('aria-invalid','true');
+    $('warning').textContent = t('invalid');
+    $('report').textContent = '';
+    showCode(false);
+    for (const id of ['download','copy','save','view']) $(id).disabled = true;
+  }
+};
+$('hex').onkeydown = e => { if (e.key==='Escape') applyTheme(); };
+function showCode(open) {
+  $('css').hidden = !open;
+  $('view').setAttribute('aria-expanded',open);
+  $('view').innerHTML = icon('code')+t(open?'hide':'view');
+}
+$('view').onclick = () => showCode($('css').hidden);
+$('copy').onclick = async () => {
+  const text = stylesheet();
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text===stylesheet()) $('report').textContent = t('copied');
+  } catch {
+    showCode(true);
+    $('css').focus();
+    $('css').select();
+    $('report').textContent = t('fallback');
+  }
+};
+function download(text,ext,type) {
+  const a = document.createElement('a');
+  a.download = 'myui-a-theme.'+ext;
+  a.href = URL.createObjectURL(new Blob([text],{type}));
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href),10000);
+}
+$('download').onclick = () => download(stylesheet(),'css','text/css');
+$('save').onclick = () => download(JSON.stringify(pair,null,2)+'\n','json','application/json');
+$('load').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const [file] = e.target.files;
+  e.target.value = '';
+  if (!file) return;
+  try {
+    if (file.size>4096) throw Error();
+    const raw = JSON.parse(await file.text());
+    if (raw.version!==1) throw Error();
+    const next = defaults();
+    for (const key of ['dark','light']) {
+      const {brand,radius} = raw[key];
+      if (!validHex(brand) || !Number.isInteger(radius) || radius<0 || radius>24) throw Error();
+      next[key] = {brand:brand.toUpperCase(),radius};
+    }
+    pair = next;
+    applyTheme();
+    $('report').textContent = t('imported');
+  } catch { $('report').textContent = t('failed'); }
+};
+
+const records = [
+  ['atlas','Atlas Web','main',true],
+  ['lumen','Lumen API','release/v2.4',true],
+  ['relay','Relay CLI','feat/offline-cache',false]
+];
+const points = [9,16,12,23,15,22,31].map((n,i)=>[6+i*78,94-n*2.7]);
+let path = 'M'+points[0];
+for (let i=1;i<points.length;i++) {
+  const [x,y] = points[i], mid = x-39;
+  path += ` C${mid} ${points[i-1][1]} ${mid} ${y} ${x} ${y}`;
+}
+$('line').setAttribute('d',path);
+$('area').setAttribute('d',path+' V96H6Z');
+let state = 'ready', pending = null;
+function renderList() {
+  const q = $('query').value.trim().toLowerCase();
+  const list = records.filter(([,name,branch]) => (name+' '+branch).toLowerCase().includes(q));
+  const shown = state==='ready' && !list.length ? 'empty' : state;
+  for (const b of $('states').children) b.setAttribute('aria-pressed',b.dataset.case===shown);
+  $('results').setAttribute('aria-busy',shown==='loading');
+  $('refresh').setAttribute('aria-disabled',pending!==null);
+  $('count').textContent = shown==='ready' ? list.length+' '+t(list.length===1?'one':'rows') : t(shown);
+  if (shown==='ready') {
+    $('results').innerHTML = list.map(([key,name,branch,done]) =>
+      `<div class="item"><div class="tile">${icon(key)}</div>
+      <div class="desc"><strong>${name}</strong><div>${branch}</div></div>
+      <span class="badge ${done?'':'pending'}">${icon(done?'success':'clock')}${t(done?'complete':'pending')}</span></div>`).join('');
+    return;
+  }
+  const [title,help,action] = {
+    loading:['wait',null,pending===null?'resume':null],
+    empty:['noMatch','hint','clear'],error:['down','kept','retry']
+  }[shown];
+  $('results').innerHTML = `<div class="center">${icon(shown)}<h3>${t(title)}</h3>`+
+    (help?`<p class="sub">${t(help)}</p>`:'')+
+    (action?`<button id="recover">${t(action)}</button>`:'')+'</div>';
+  if (action) $('recover').onclick = () => {
+    $('query').focus({preventScroll:true});
+    if (action==='retry') refresh();
+    else {
+      if (action==='clear') $('query').value = '';
+      changeState('ready');
+    }
+  };
+}
+function changeState(next) {
+  clearTimeout(pending);
+  pending = null;
+  state = next;
+  renderList();
+}
+function refresh() {
+  if (pending!==null) return;
+  pending = setTimeout(() => changeState('ready'),850);
+  state = 'loading';
+  renderList();
+}
+$('refresh').onclick = refresh;
+$('query').oninput = () => changeState('ready');
+for (const b of $('states').children) b.onclick = () => {
+  if (b.dataset.case==='ready') $('query').value = '';
+  changeState(b.dataset.case);
+};
+document.addEventListener('keydown',e => {
+  if (e.key!=='/' || e.isComposing || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,[contenteditable]')) return;
+  e.preventDefault();
+  $('query').focus();
+});
+for (const key of ['phone','wide']) $(key).onclick = () => {
+  $('shell').classList.toggle('narrow',key==='phone');
+  for (const name of ['phone','wide']) $(name).setAttribute('aria-pressed',key===name);
+};
+new ResizeObserver(([entry]) => {
+  $('size').textContent = Math.round(entry.contentRect.width)+' px';
+}).observe($('shell'));
+$('reset').onclick = () => {
+  pair = defaults();
+  mode = 'dark';
+  $('wide').click();
+  $('query').value = '';
+  changeState('ready');
+  showCode(false);
+  applyTheme();
+};
+function translate() {
+  document.documentElement.lang = language?'en':'zh-CN';
+  document.title = 'MyUi-A · '+t('title');
+  $('lang').textContent = language?'中文':'English';
+  for (const el of document.querySelectorAll('[data-i]')) el.innerHTML = (el.dataset.icon?icon(el.dataset.icon):'')+t(el.dataset.i);
+  for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label',t(el.dataset.label));
+  $('query').placeholder = t('search');
+  [...$('swatches').children].forEach((b,i) => {
+    b.title = presets[i][1+language]+' '+b.value;
+    b.setAttribute('aria-label',b.title);
+  });
+  showCode(!$('css').hidden);
+  applyTheme();
+  renderList();
+}
+$('lang').onclick = () => { language = 1-language; translate(); };
+translate();
+</script>
+</body>
+</html>
